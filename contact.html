@@ -695,10 +695,11 @@
         try {
           result = JSON.parse(await response.text());
         } catch (e) {
-          result = null; // 応答が読めない場合は、通信できた事実だけで判断します
+          result = null; // JSONでない応答（Googleのエラー画面など）や空の応答
         }
-        if (result && result.result !== 'success') {
-          throw new Error(result.message || 'GAS returned an error');
+        // 成功と確かめられた時だけ完了画面へ。読めない応答も失敗として扱います
+        if (!result || result.result !== 'success') {
+          throw new Error((result && result.message) || 'GASから成功の応答を確認できません');
         }
 
         // 送信成功処理（案内文とフォーム見出しも隠して、完了メッセージだけを見せます）
