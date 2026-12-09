@@ -456,7 +456,7 @@
     }
 
     /* --- スマホ表示の点検で直した所（2026/12/9） --- */
-    .recruit-table .keep-text { text-indent: 0; }
+    .recruit-table .keep-text, .schedule-note .keep-text { text-indent: 0; }
     @media (max-width: 480px) {
       /* 曜日の札は全部「見出しの上」に揃えます（横に付くカードと混ざっていたため） */
       .timeline-card h4 { flex-direction: column; align-items: flex-start !important; }
@@ -470,6 +470,26 @@
     }
     .highlight-item h4 { display: flex; align-items: flex-start; }
     .highlight-item h4 .ico { margin-top: 0.22em; }
+    /* 4つのポイントは見出しだけ見せ、タップで本文を開きます */
+    .schedule-highlights { align-items: start; }
+    .highlight-item summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .highlight-item summary::-webkit-details-marker { display: none; }
+    .highlight-item summary h4 { margin: 0; }
+    .highlight-item summary::after { content: ''; flex-shrink: 0; width: 8px; height: 8px; border-right: 2px solid #ffd700; border-bottom: 2px solid #ffd700; transform: rotate(45deg) translateY(-3px); transition: transform 0.3s ease; }
+    .highlight-item[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+    .highlight-item p { margin-top: 10px; }
+    /* PCは今まで通り、見出しと本文をいつも見せます（開け閉めなし・長い本文） */
+    .highlight-item .hl-short { display: none; }
+    @media (min-width: 769px) {
+      .highlight-item summary { pointer-events: none; cursor: default; }
+      .highlight-item summary::after { display: none; }
+      .highlight-item p { margin-top: 8px; }
+    }
+    @media (max-width: 768px) {
+      .highlight-item .hl-long { display: none; }
+      .highlight-item .hl-short { display: inline; }
+      .highlight-item summary h4 { white-space: nowrap; font-size: min(1rem, 4.3vw); }
+    }
     #apply { scroll-margin-top: 70px; }
   </style>
   <!-- ===== Googleしごと検索（Google for Jobs）用の求人情報 =====
@@ -662,9 +682,9 @@
                   <h4><span>月・水・金</span> 学校給食のルート配送</h4>
                   <div class="time-row"><div class="time-badge">05:00</div><div class="time-desc">出勤・点呼<span class="keep-text">（車・バイク<span class="keep-text">通勤OK！）</span></span></div></div>
                   <div class="time-row"><div class="time-badge">06:30</div><div class="time-desc">積込・配達開始</div></div>
-                  <div class="time-row"><div class="time-badge">10:00</div><div class="time-desc"><span class="em">配達終了・休憩<br class="sp-only">（約3時間の<span class="keep-text">フリータイム！）</span></span></div></div>
+                  <div class="time-row"><div class="time-badge">10:00</div><div class="time-desc">配達終了・休憩</div></div>
                   <div class="time-row"><div class="time-badge">13:00</div><div class="time-desc">専用Boxの<span class="keep-text">回収開始</span></div></div>
-                  <div class="time-row"><div class="time-badge">17:00</div><div class="time-desc">帰社・退社<br class="sp-only">（<span class="em">スマホで<span class="keep-text">日報送信！</span></span>）</div></div>
+                  <div class="time-row"><div class="time-badge">17:00</div><div class="time-desc">帰社・退社</div></div>
                 </div>
 
                 <div class="timeline-card">
@@ -672,14 +692,14 @@
                   <div class="time-row"><div class="time-badge">03:00</div><div class="time-desc">出勤・点呼</div></div>
                   <div class="time-row"><div class="time-badge">05:00</div><div class="time-desc">積込・配達開始</div></div>
                   <div class="time-row"><div class="time-badge">09:00</div><div class="time-desc">休憩（約1時間）</div></div>
-                  <div class="time-row"><div class="time-badge">12:00</div><div class="time-desc">帰社・退社<br class="sp-only">（<span class="em">午後は<span class="keep-text">プライベートの</span><span class="keep-text">時間！</span></span>）</div></div>
+                  <div class="time-row"><div class="time-badge">12:00</div><div class="time-desc">帰社・退社</div></div>
                 </div>
 
                 <div class="timeline-card">
                   <h4><span>木曜日</span> <span class="keep-text">学校給食の<span class="keep-text">ルート配送（半日）</span></span></h4>
                   <div class="time-row"><div class="time-badge">03:00</div><div class="time-desc">出勤・点呼・<span class="keep-text">そのまま配達開始！</span></div></div>
                   <div class="time-row"><div class="time-badge">07:00</div><div class="time-desc">休憩（45分）</div></div>
-                  <div class="time-row"><div class="time-badge">10:00</div><div class="time-desc">帰社・退社<br class="sp-only">（<span class="em">午前中で<span class="keep-text">仕事終了！</span></span>）</div></div>
+                  <div class="time-row"><div class="time-badge">10:00</div><div class="time-desc">帰社・退社</div></div>
                 </div>
 
                 <div class="timeline-card" style="border-left-color: var(--accent-cyan); background: rgba(0, 229, 255, 0.05);">
@@ -702,31 +722,31 @@
               </div>
               
               <div class="schedule-highlights">
-                <div class="highlight-item">
-                  <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>月の出勤日は<span class="keep-text">「希望休」を考慮！</span></span></h4>
-                  <p>前月までに希望の休みを申請していただき、それに沿って翌月のシフトが組まれるため、予定が立てやすい環境です。</p>
-                </div>
-                <div class="highlight-item">
-                  <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span>面倒な<span class="keep-text">手書き日報はゼロ！</span></span></h4>
-                  <p>当社はDX推進中！帰社後はアルコールチェックをしてスマホから日報をピッとお手軽送信。面倒な事務作業がありません。</p>
-                </div>
-                <div class="highlight-item">
-                  <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>休憩時間の使い方は<span class="keep-text">完全自由！</span></span></h4>
-                  <p>買い物に行く、ご飯を食べる、トラックで仮眠を取る…休憩時間は自由に過ごしてリフレッシュしています。</p>
-                </div>
-                <div class="highlight-item">
-                  <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></svg><span>30日間の超・大型連休！</span></h4>
-                  <p>学校給食の配達がメインだからこそ、夏休みに合わせて大型連休が取れます。家族旅行や趣味を思い切り楽しめます！</p>
-                </div>
+                <details class="highlight-item">
+                  <summary><h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="hl-long">月の出勤日は<span class="keep-text">「希望休」を考慮！</span></span><span class="hl-short">希望休を考えてシフト</span></h4></summary>
+                  <p><span class="hl-long">前月までに希望の休みを申請していただき、それに沿って翌月のシフトが組まれるため、予定が立てやすい環境です。</span><span class="hl-short">前月までに希望休を出せば、それに合わせて翌月のシフトを組みます。</span></p>
+                </details>
+                <details class="highlight-item">
+                  <summary><h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span class="hl-long">面倒な<span class="keep-text">手書き日報はゼロ！</span></span><span class="hl-short">手書きの日報はゼロ</span></h4></summary>
+                  <p><span class="hl-long">当社はDX推進中！帰社後はアルコールチェックをしてスマホから日報をピッとお手軽送信。面倒な事務作業がありません。</span><span class="hl-short">帰社後はアルコールチェックをして、スマホから日報を送るだけです。</span></p>
+                </details>
+                <details class="highlight-item">
+                  <summary><h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="hl-long">休憩時間の使い方は<span class="keep-text">完全自由！</span></span><span class="hl-short">休憩時間は自由</span></h4></summary>
+                  <p><span class="hl-long">買い物に行く、ご飯を食べる、トラックで仮眠を取る…休憩時間は自由に過ごしてリフレッシュしています。</span><span class="hl-short">買い物・食事・仮眠など、休憩は自由に過ごせます。</span></p>
+                </details>
+                <details class="highlight-item">
+                  <summary><h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></svg><span class="hl-long">30日間の超・大型連休！</span><span class="hl-short">夏休みは30日間</span></h4></summary>
+                  <p><span class="hl-long">学校給食の配達がメインだからこそ、夏休みに合わせて大型連休が取れます。家族旅行や趣味を思い切り楽しめます！</span><span class="hl-short">学校の夏休みに合わせて、30日間の連休が取れます。</span></p>
+                </details>
               </div>
 
 
               <div class="schedule-note" style="text-align: left; background: rgba(255,255,255,0.02); padding: 16px; border-radius: var(--radius); margin-top: 24px;">
                 <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 8px; padding-left: 1.2em; text-indent: -1.2em;">
-                  ※上記はあくまで「働き方の一例」です。担当コースやシフトにより出勤・退勤時間は変動します。
+                  ※<span class="keep-text">上記はあくまで</span><span class="keep-text">「働き方の一例」です。</span><span class="keep-text">担当コースやシフトにより、</span><span class="keep-text">出勤・退勤時間は</span><span class="keep-text">変わります。</span>
                 </p>
                 <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; padding-left: 1.2em; text-indent: -1.2em;">
-                  ※日によって、<strong>スポットで「引越」や「什器搬入」等の業務</strong>をお任せする場合もあります。
+                  ※<span class="keep-text">日によって、</span><strong><span class="keep-text">スポットで「引越」や</span><span class="keep-text">「什器搬入」等の業務</span></strong><span class="keep-text">をお任せする</span><span class="keep-text">場合もあります。</span>
                 </p>
               </div>
 
@@ -890,6 +910,14 @@
   <script src="js/common.js?v=20261209-3"></script>
 
   <script>
+    // 4つのポイント：PCは常に開いた状態、スマホはタップで開く
+    (function () {
+      const mq = window.matchMedia('(min-width: 769px)');
+      const sync = () => document.querySelectorAll('.highlight-item').forEach(d => { d.open = mq.matches; });
+      sync();
+      mq.addEventListener('change', sync);
+    })();
+
     function toggleAccordion(element) {
       element.classList.toggle('is-active');
       const content = element.nextElementSibling;
