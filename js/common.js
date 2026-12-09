@@ -145,6 +145,10 @@ document.addEventListener("DOMContentLoaded", function() {
         <span class="menu-toggle-bar"></span>
       </button>
     </div>
+    <div class="sub-badges sp-only">
+      <a href="/recruit" class="hbadge hbadge-recruit" data-badge="recruit"><span class="hbadge-dot"></span>求人募集中</a>
+      <a href="/dx" class="hbadge hbadge-dx" data-badge="dx"><span class="hbadge-dot"></span>社内DXを推進中</a>
+    </div>
   </header>
   `;
 
@@ -357,6 +361,26 @@ document.addEventListener("DOMContentLoaded", function() {
     new IntersectionObserver((entries) => {
       sideCta.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
     }, { rootMargin: '100000px 0px 0px 0px' }).observe(sideCtaEnd);
+  }
+
+  // スマホ：ヘッダー下のバッジ帯。そのページ（採用・DX）では出さず、
+  // トップでは「採用情報」「INNOVATION」の枠が画面に見えているあいだだけ消します
+  const subBadges = document.querySelector('.sub-badges');
+  if (subBadges) {
+    const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+    const setBadge = (key, hide) => {
+      const el = subBadges.querySelector(`[data-badge="${key}"]`);
+      if (el) el.hidden = hide;
+      subBadges.classList.toggle('is-empty', !subBadges.querySelector('a:not([hidden])'));
+    };
+    if (path.endsWith('/recruit')) setBadge('recruit', true);
+    if (path.endsWith('/dx')) setBadge('dx', true);
+    [['recruit', document.getElementById('採用情報')], ['dx', document.querySelector('.dx-banner-container')]].forEach(([key, target]) => {
+      if (!target) return;
+      new IntersectionObserver((entries) => {
+        setBadge(key, entries[entries.length - 1].isIntersecting);
+      }).observe(target);
+    });
   }
 
   // スクロールフェードイン

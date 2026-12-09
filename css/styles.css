@@ -1098,3 +1098,25 @@ body {
   .side-cta.is-hidden,
   body:has(.header-right.is-active) .side-cta { transform: translateX(110%); visibility: hidden; } /* メニューを開いている間も引っ込めます */
 }
+
+/* スマホ：ヘッダーのすぐ下に「求人募集中」「社内DXを推進中」を出し続ける帯
+   （そのページ・その場所では common.js で消します。メニューを開いたら隠します） */
+.sub-badges { display: none !important; }
+@media (max-width: 768px) {
+  .sub-badges {
+    display: grid !important;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 8px;
+    padding: 6px 12px;
+    margin-top: 10px;
+    background: rgba(5, 5, 5, 0.85);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .site-header:not(.scrolled) .sub-badges { margin-top: 14px; }
+  .sub-badges .hbadge { height: 32px; padding: 0 8px; font-size: 0.78rem; letter-spacing: 0.04em; gap: 6px; }
+  .sub-badges .hbadge[hidden] { display: none; }
+  .sub-badges.is-empty,
+  body:has(.header-right.is-active) .sub-badges { display: none !important; }
+}

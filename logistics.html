@@ -7,7 +7,7 @@
 
   <meta name="description" content="有限会社晃和運輸の事業内容をご紹介します。横浜市旭区を拠点に、神奈川県内の学校給食の配送、スーパー・ドラッグストアへの日用品ルート配送、引越や什器搬入まで、2t車の機動力を活かした幅広い物流サービスをご提供します。" />
   <link rel="canonical" href="https://kowa-yokohama.com/logistics" />
-  <link rel="stylesheet" href="css/styles.css?v=20261209-1" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-2" />
 
   <style>
     /* --- 事業概要 --- */
@@ -196,6 +196,21 @@
       .fleet-card h4 { font-size: 1rem; white-space: normal; }
       .strength-card h3 { font-size: 1.1rem; }
     }
+    /* 保有車両の合計：点線の枠をやめ、数字を主役に */
+    .fleet-total-box {
+      display: flex; align-items: baseline; justify-content: center; gap: 0 12px; flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color); border-top: 4px solid var(--accent-red);
+      padding: 18px 16px 20px; line-height: 1;
+    }
+    .fleet-total-box small { font-size: 1rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.05em; }
+    .fleet-total-box b { font-family: 'Montserrat', sans-serif; font-size: 3.2rem; font-weight: 900; color: var(--accent-red); }
+    .fleet-total-box em { margin-left: -8px; font-style: normal; font-size: 1.2rem; font-weight: 900; }
+    .fleet-total-box small:last-child { color: var(--text-muted); font-weight: 500; }
+    @media (max-width: 768px) {
+      .fleet-total-box { padding: 14px 12px 16px; }
+      .fleet-total-box b { font-size: 2.6rem; }
+    }
   </style>
 </head>
 <body>
@@ -352,8 +367,7 @@
         </div>
 
         <div class="fleet-total-box fade-up">
-          <div style="display: inline-block;">保有車両合計：</div>
-          <div style="display: inline-block;">2tアルミバン 計<span>29</span>台体制</div>
+          <small>保有車両</small><b>29</b><em>台</em><small>すべて2tアルミバン</small>
         </div>
       </div>
     </section>
@@ -506,46 +520,14 @@
         </div>
 
         <div class="problem-solving-section fade-up">
-          <div class="problem-title">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
-            </svg>
-            <h3><span><span class="keep-text">このようなお客様の</span><span class="keep-text">お悩みを解決いたします</span></span></h3>
-          </div>
-          
-          <div class="problem-box">
-            <ul class="problem-list">
-              <li>
-                <span class="problem-num">01</span>
-                <p>食品や日用品・生活雑貨など、<strong><span class="keep-text">決められた時間に</span><span class="keep-text">確実なルート配送をお願いしたい</span></strong></p>
-              </li>
-              <li>
-                <span class="problem-num">02</span>
-                <p><span class="keep-text">家具や什器など、雨風から完全に守り、</span><strong><span class="keep-text">指定の場所まで確実に搬入してほしい</span></strong></p>
-              </li>
-              <li>
-                <span class="problem-num">03</span>
-                <p><span class="keep-text">紙ベースのアナログな出荷作業や検品作業を、</span><strong><span class="keep-text">端末機器を使ってデジタル化したい</span></strong></p>
-              </li>
-            </ul>
-          </div>
-
-          <div class="solution-arrow fade-up">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="7 13 12 18 17 13"></polyline>
-              <polyline points="7 6 12 11 17 6"></polyline>
-            </svg>
-          </div>
-
           <div class="message-text fade-up">
            <div class="message-catchphrase">◎運送業なら<span class="keep-text">「有限会社 晃和運輸」に</span><span class="keep-text">お任せください！</span></div>
             <strong class="msg-em">「安全で確実な物流」</strong>、この言葉を胸に配送業務を行っております。<br>
              また、輸送品質にもこだわり、お客様の状況によって、最適な方法を企画・提案させていただきます。<br><br>
             お客様のご要望につきましては、できるだけお力になれますよう努力いたします。
           </div>
-
         </div>
-        
+
       </div>
     </section>
   </main>
@@ -554,6 +536,6 @@
   <a href="/contact" class="side-cta red" data-hide-at="#footer-placeholder">見積りを相談</a>
 
   <div id="footer-placeholder"></div>
-  <script src="js/common.js?v=20261209-1"></script>
+  <script src="js/common.js?v=20261209-2"></script>
 </body>
 </html>

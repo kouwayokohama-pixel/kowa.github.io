@@ -8,7 +8,7 @@
   <meta name="description" content="横浜市旭区を拠点にする運送会社「有限会社晃和運輸」の公式サイトです。2t車による学校給食や日用品のルート配送、引越・什器搬入など、地域に根差した安全・確実な物流サービスを提供しています。現在、2t車ドライバー（正社員）を募集中！" />
   <link rel="canonical" href="https://kowa-yokohama.com/" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261209-1" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-2" />
 
   <style>
     /* --- ヒーロー --- */
@@ -618,27 +618,30 @@
       /* ボタンと下の動く文字の帯が重なっていたのを直します */
       .hero { height: auto; min-height: 0; padding: 110px 0 170px; }
     }
-    /* 最初の画面の「現在台数」。台数が変わったら、ここと事業内容ページの「保有車両合計」を一緒に直します */
-    .hero-fleet {
-      display: flex;
-      align-items: baseline;
-      margin: 0 0 28px 2.5rem;
-      font-size: 1.1rem;
-      line-height: 1;
-    }
-    /* 「1972年 創業時の基本目標」と同じ字体・大きさ・色に揃えます */
-    .hero-fleet b { font-size: 1.82em; font-weight: 900; letter-spacing: 0.02em; margin-right: 0.45em; color: #00e5ff; text-shadow: 0 0 15px rgba(255, 215, 0, 0.4); }
-    .hero-fleet span { color: var(--text-muted); }
+    /* 最初の画面の「現在台数」：ボタンの右横に、小さな見出し＋数字で置きます。
+       台数が変わったら、ここと事業内容ページの「保有車両合計」を一緒に直します */
+    .hero-cta { display: flex; align-items: center; gap: 26px; margin: 0 0 28px 2.5rem; }
+    .hero-cta .btn-main { margin: 0 !important; }
+    .hero-fleet { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 4px 0 4px 24px; border-left: 1px solid rgba(0, 229, 255, 0.35); font-size: 1.1rem; line-height: 1; }
+    .hero-fleet span { font-size: 0.8em; color: var(--text-muted); letter-spacing: 0.08em; }
+    .hero-fleet b { font-size: 1.35em; font-weight: 700; letter-spacing: 0.04em; color: var(--text-main); }
     @media (min-width: 1000px) {
-      .hero-fleet { grid-area: 2 / 3; margin: 22px 0 0; font-size: clamp(13.5px, 1.3vw, 17.6px); }
-      .hero .btn-main { grid-area: 3 / 3; margin-top: 26px; }
+      .hero-cta { grid-area: 2 / 3; margin: 30px 0 0; }
+      .hero-fleet { font-size: clamp(13.5px, 1.3vw, 17.6px); }
     }
     @media (max-width: 768px) {
-      .hero .hero-body { margin-bottom: 22px; }
-      .hero-fleet { justify-content: center; margin: 0 0 26px; font-size: clamp(11.5px, calc((100vw - 48px) / 22.2), 19px); }
-      .hero-fleet b { font-size: 1.3em; margin-right: 0.6em; }
-      .hero-fleet span { font-size: 0.85em; letter-spacing: 0.12em; }
-      .hero .btn-main { margin-bottom: 0; }
+      .hero .hero-body { margin-bottom: 30px; }
+      .hero-cta { justify-content: center; gap: 22px; margin: 0; }
+      .hero-fleet { font-size: clamp(11.5px, calc((100vw - 48px) / 22.2), 19px); }
+      .hero-fleet b { font-size: 1.25em; }
+      .hero-fleet { padding-left: 20px; }
+      .hero-cta .btn-main, .hero-fleet { white-space: nowrap; flex-shrink: 0; }
+      .hero-cta .btn-main { min-width: 0; }
+      @media (max-width: 360px) {
+        .hero-cta { gap: 14px; }
+        .hero-fleet { padding-left: 14px; }
+        .hero-cta .btn-main { padding-left: 22px; padding-right: 22px; }
+      }
       /* 区切りごとの空きを詰めて、縦を短くします */
       .business-intro, .services, .info-section, .contact-section { padding: 48px 0; }
     }
@@ -753,8 +756,10 @@
           </span>
         </span>
       </h1>
-      <p class="hero-fleet"><b>29台</b><span>現在台数</span></p>
-      <a href="/logistics" class="btn-main">事業内容を見る</a>
+      <div class="hero-cta">
+        <a href="/logistics" class="btn-main">事業内容を見る</a>
+        <p class="hero-fleet"><span>現在台数</span><b>29台</b></p>
+      </div>
     </div>
     <div class="marquee-container">
       <div class="marquee-text" aria-hidden="true">
@@ -995,6 +1000,6 @@
   </section>
 
   <div id="footer-placeholder"></div>
-  <script src="js/common.js?v=20261209-1"></script>
+  <script src="js/common.js?v=20261209-2"></script>
 </body>
 </html>
