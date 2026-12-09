@@ -1100,23 +1100,30 @@ body {
 }
 
 /* スマホ：ヘッダーのすぐ下に「求人募集中」「社内DXを推進中」を出し続ける帯
-   （そのページ・その場所では common.js で消します。メニューを開いたら隠します） */
+   （そのページ・その場所では common.js で消します。消える時・戻る時はふわっと切り替えます。
+     メニューを開いたら隠します） */
 .sub-badges { display: none !important; }
 @media (max-width: 768px) {
   .sub-badges {
-    display: grid !important;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    gap: 8px;
-    padding: 6px 12px;
+    display: flex !important;
+    padding: 6px 8px;
     margin-top: 10px;
+    max-height: 60px;
+    overflow: hidden;
     background: rgba(5, 5, 5, 0.85);
     border-top: 1px solid var(--border-color);
     border-bottom: 1px solid var(--border-color);
+    transition: max-height 0.45s ease, padding 0.45s ease, margin 0.45s ease, opacity 0.35s ease, border-color 0.45s ease;
   }
   .site-header:not(.scrolled) .sub-badges { margin-top: 14px; }
-  .sub-badges .hbadge { height: 32px; padding: 0 8px; font-size: 0.78rem; letter-spacing: 0.04em; gap: 6px; }
-  .sub-badges .hbadge[hidden] { display: none; }
-  .sub-badges.is-empty,
+  .sub-badges .hbadge {
+    flex: 1 1 0; min-width: 0; margin: 0 4px;
+    height: 32px; padding: 0 8px; font-size: 0.78rem; letter-spacing: 0.04em; gap: 6px;
+    transition: flex-grow 0.45s ease, opacity 0.3s ease, margin 0.45s ease, padding 0.45s ease, border-width 0.45s ease;
+  }
+  .sub-badges .hbadge.is-off { flex-grow: 0.0001; opacity: 0; margin: 0; padding: 0; border-width: 0; pointer-events: none; }
+  .sub-badges.is-empty { max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: 0 !important; opacity: 0; border-color: transparent; }
+  .sub-badges.no-anim, .sub-badges.no-anim .hbadge { transition: none; }
   body:has(.header-right.is-active) .sub-badges { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .sub-badges, .sub-badges .hbadge { transition: none; } }
 }

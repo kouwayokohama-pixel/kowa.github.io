@@ -370,11 +370,18 @@ document.addEventListener("DOMContentLoaded", function() {
     const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
     const setBadge = (key, hide) => {
       const el = subBadges.querySelector(`[data-badge="${key}"]`);
-      if (el) el.hidden = hide;
-      subBadges.classList.toggle('is-empty', !subBadges.querySelector('a:not([hidden])'));
+      if (el) {
+        el.classList.toggle('is-off', hide);
+        el.setAttribute('aria-hidden', hide ? 'true' : 'false');
+        el.tabIndex = hide ? -1 : 0;
+      }
+      subBadges.classList.toggle('is-empty', !subBadges.querySelector('a:not(.is-off)'));
     };
+    // 開いた直後は動かさずに消す（ページを開くたびに帯が動いて見えないように）
+    subBadges.classList.add('no-anim');
     if (path.endsWith('/recruit')) setBadge('recruit', true);
     if (path.endsWith('/dx')) setBadge('dx', true);
+    setTimeout(() => subBadges.classList.remove('no-anim'), 600);
     [['recruit', document.getElementById('採用情報')], ['dx', document.querySelector('.dx-banner-container')]].forEach(([key, target]) => {
       if (!target) return;
       new IntersectionObserver((entries) => {
