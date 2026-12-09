@@ -145,11 +145,11 @@ document.addEventListener("DOMContentLoaded", function() {
         <span class="menu-toggle-bar"></span>
       </button>
     </div>
-    <div class="sub-badges sp-only">
-      <a href="/recruit" class="hbadge hbadge-recruit" data-badge="recruit"><span class="hbadge-dot"></span>求人募集中</a>
-      <a href="/dx" class="hbadge hbadge-dx" data-badge="dx"><span class="hbadge-dot"></span>社内DXを推進中</a>
-    </div>
   </header>
+  <div class="sub-badges sp-only">
+    <a href="/recruit" class="hbadge hbadge-recruit" data-badge="recruit"><span class="hbadge-dot"></span>求人募集中</a>
+    <a href="/dx" class="hbadge hbadge-dx" data-badge="dx"><span class="hbadge-dot"></span>社内DXを推進中</a>
+  </div>
   `;
 
   const headerPlaceholder = document.getElementById('header-placeholder');

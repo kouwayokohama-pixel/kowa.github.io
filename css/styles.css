@@ -1035,9 +1035,11 @@ body {
    言葉の切れ目で折り返し、行の最後に「す。」など1〜2文字だけが落ちないようにします。
    （Chrome・Edge は言葉の切れ目まで、Safari は最後の行の調整のみ効きます）
    ========================================================================== */
-body { line-break: strict; }
-h1, h2, h3, h4, summary { word-break: auto-phrase; text-wrap: balance; overflow-wrap: break-word; }
-p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overview-data, .message-text { word-break: auto-phrase; text-wrap: pretty; overflow-wrap: break-word; }
+/* 本文には言葉の切れ目ごとに <wbr> が入っています。
+   keep-all で、その切れ目と句読点の後でだけ折り返します。入りきらない長い語だけは途中で折り返します */
+body { line-break: strict; word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, h4, summary { text-wrap: balance; }
+p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overview-data, .message-text { text-wrap: pretty; }
 @media (max-width: 768px) {
   /* 長い英語の見出し（REQUIREMENTS など）が幅320pxで枠から出ないように */
   .section-title { font-size: min(1.8rem, 8.2vw); }
@@ -1088,7 +1090,7 @@ p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overvie
     line-height: 1.2;
     letter-spacing: 0.14em;
     text-decoration: none;
-    transition: transform 0.3s ease, visibility 0.3s;
+    transition: transform 0.3s ease, visibility 0.3s, bottom 0.45s ease;
   }
   .side-cta.gold { --c: #ffd700; }
   .side-cta.red { --c: var(--accent-red); }
@@ -1096,31 +1098,34 @@ p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overvie
   body:has(.header-right.is-active) .side-cta { transform: translateX(110%); visibility: hidden; } /* メニューを開いている間も引っ込めます */
 }
 
-/* スマホ：ヘッダーのすぐ下に「求人募集中」「社内DXを推進中」を出し続ける帯
+/* スマホ：画面の一番下に「求人募集中」「社内DXを推進中」を出し続ける帯
    （そのページ・その場所では common.js で消します。消える時・戻る時はふわっと切り替えます。
-     メニューを開いたら隠します） */
+     メニューを開いたら隠します。帯がある間は、右下の縦ボタンとページの最後を帯の分だけ上げます） */
 .sub-badges { display: none !important; }
 @media (max-width: 768px) {
   .sub-badges {
     display: flex !important;
-    padding: 6px 8px;
-    margin-top: 10px;
-    max-height: 60px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 950;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    max-height: calc(60px + env(safe-area-inset-bottom));
     overflow: hidden;
-    background: rgba(5, 5, 5, 0.85);
+    background: rgba(5, 5, 5, 0.92);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
-    transition: max-height 0.45s ease, padding 0.45s ease, margin 0.45s ease, opacity 0.35s ease, border-color 0.45s ease;
+    transition: max-height 0.45s ease, padding 0.45s ease, opacity 0.35s ease, border-color 0.45s ease;
   }
-  .site-header:not(.scrolled) .sub-badges { margin-top: 14px; }
   .sub-badges .hbadge {
     flex: 1 1 0; min-width: 0; margin: 0 4px;
-    height: 32px; padding: 0 8px; font-size: 0.78rem; letter-spacing: 0.04em; gap: 6px;
+    height: 34px; padding: 0 8px; font-size: 0.8rem; letter-spacing: 0.04em; gap: 6px;
     transition: flex-grow 0.45s ease, opacity 0.3s ease, margin 0.45s ease, padding 0.45s ease, border-width 0.45s ease;
   }
   .sub-badges .hbadge.is-off { flex-grow: 0.0001; opacity: 0; margin: 0; padding: 0; border-width: 0; pointer-events: none; }
-  .sub-badges.is-empty { max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: 0 !important; opacity: 0; border-color: transparent; }
+  .sub-badges.is-empty { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; border-color: transparent; }
   .sub-badges.no-anim, .sub-badges.no-anim .hbadge { transition: none; }
   body:has(.header-right.is-active) .sub-badges { display: none !important; }
+  body:has(.sub-badges:not(.is-empty)) { padding-bottom: calc(47px + env(safe-area-inset-bottom)); }
+  body:has(.sub-badges:not(.is-empty)) .side-cta { bottom: calc(66px + env(safe-area-inset-bottom)); }
+  /* メニューの中のバッジも、一番下に置きます */
+  .header-right .menu-badges { order: 1; }
   @media (prefers-reduced-motion: reduce) { .sub-badges, .sub-badges .hbadge { transition: none; } }
 }
