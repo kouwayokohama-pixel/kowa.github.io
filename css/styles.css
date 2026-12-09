@@ -1031,16 +1031,13 @@ body {
 }
 
 /* ==========================================================================
-   スマホ・タブレットの折り返しと横向きの調整（2026/12/9）。PC（1001px以上）には効きません
+   文字の折り返し（全ページ・全画面幅）。
+   言葉の切れ目で折り返し、行の最後に「す。」など1〜2文字だけが落ちないようにします。
+   （Chrome・Edge は言葉の切れ目まで、Safari は最後の行の調整のみ効きます）
    ========================================================================== */
-@media (max-width: 1000px) {
-  /* 「ッ」「ー」などが行の頭に来ないように */
-  body { line-break: strict; }
-  /* 見出しや短い文は、言葉の切れ目で折り返し、最後の1〜2文字だけ次の行に落ちないようにします */
-  h1, h2, h3, h4, summary { word-break: auto-phrase; text-wrap: balance; overflow-wrap: break-word; }
-  /* 本文：最後の「す。」だけが次の行に落ちないようにします（対応していないブラウザでは今までどおり） */
-  p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overview-data, .message-text { text-wrap: pretty; }
-}
+body { line-break: strict; }
+h1, h2, h3, h4, summary { word-break: auto-phrase; text-wrap: balance; overflow-wrap: break-word; }
+p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overview-data, .message-text { word-break: auto-phrase; text-wrap: pretty; overflow-wrap: break-word; }
 @media (max-width: 768px) {
   /* 長い英語の見出し（REQUIREMENTS など）が幅320pxで枠から出ないように */
   .section-title { font-size: min(1.8rem, 8.2vw); }

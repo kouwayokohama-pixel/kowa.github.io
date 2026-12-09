@@ -165,7 +165,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
   const isRecruitPage = (currentPage === "recruit");
 
-  const footerBannerHTML = isRecruitPage ? "" : `
+  // フッターの「JOIN OUR TEAM」：採用ページと、採用情報の枠があるトップでは出しません
+  const footerBannerHTML = (isRecruitPage || currentPage === "index") ? "" : `
         <div class="footer-right">
           <div class="footer-recruit-banner">
             <div class="footer-recruit-text">
