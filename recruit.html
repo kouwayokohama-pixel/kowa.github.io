@@ -16,46 +16,105 @@
       padding: var(--sec-head) 0 var(--sec-gap);
     }
     .recruit-intro-box {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(10, 13, 16, 0.82);
       border: 1px solid var(--border-color);
       border-top: 4px solid var(--accent-orange);
-      padding: 48px;
-      backdrop-filter: blur(8px);
       margin-bottom: 20px;
+      overflow: hidden;
     }
-    .recruit-main-catch {
-      font-size: 1.6rem;
+    /* 1行目：年収・夏休み／2行目：定着率／3行目：長距離なし・日勤のみ。塗りは使わず、数字だけオレンジにします */
+    .rc-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .rc-big {
+      margin: 0;
+      padding: 30px 0 28px 48px;
+      color: #fff;
       font-weight: 900;
-      color: var(--text-main);
-      margin-bottom: 32px;
-      line-height: 1.6;
-      letter-spacing: 0.02em;
+      line-height: 1;
+      white-space: nowrap;
     }
-    .recruit-main-catch span {
+    /* 左右の境目の斜め線 */
+    .rc-summer { position: relative; }
+    .rc-summer::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 22%;
+      bottom: 22%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.28);
+      transform: skewX(-14deg);
+    }
+    .rc-label {
+      display: block;
+      font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+      margin-bottom: 6px;
+    }
+    .rc-num {
+      font-size: clamp(5rem, 8.6vw, 7rem);
+      letter-spacing: -0.05em;
+      margin-right: 0.06em;
       color: var(--accent-orange);
-      border-bottom: 2px solid var(--accent-orange);
-      padding-bottom: 2px;
     }
-    .recruit-intro-p {
-      color: var(--text-main);
-      font-size: 1.05rem;
-      line-height: 1.9;
-      margin-bottom: 24px;
+    .rc-unit { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+    .rc-over { font-size: clamp(1.2rem, 1.9vw, 1.6rem); margin-left: 0.2em; }
+
+    /* 定着率：人の絵は10人中、濃いオレンジ5人＝20年以上、薄いオレンジ2人＝10年以上 */
+    .rc-stay {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 22px 48px;
+      color: #fff;
+      white-space: nowrap;
     }
-    .recruit-intro-p strong {
-      color: var(--text-main);
+    .rc-stay h2 {
+      margin: 0;
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .rc-stay p {
+      margin: 0;
+      font-size: 1.15rem;
       font-weight: 700;
+      line-height: 1.5;
+    }
+    .rc-stay b { font-size: 1.5em; font-weight: 900; color: var(--accent-orange); }
+    .rc-people { display: flex; gap: 6px; }
+    .rc-people svg { width: 25px; height: 50px; fill: rgba(255, 255, 255, 0.18); }
+    .rc-people svg.on { fill: var(--accent-orange); }
+    .rc-people svg.mid { fill: rgba(255, 157, 0, 0.55); }
+
+    .rc-foot { border-top: 1px solid var(--border-color); border-bottom: none; }
+    .rc-foot .rc-big {
+      padding-top: 16px;
+      padding-bottom: 17px;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35em;
+    }
+    .rc-foot svg { height: 1.05em; width: auto; flex-shrink: 0; fill: var(--accent-orange); }
+    .rc-foot svg.sun { height: 1.25em; }
+    .rc-foot .rim { fill: #0b0f12; }
+    @media (max-width: 1000px) {
+      .rc-stay { flex-wrap: wrap; justify-content: flex-start; gap: 16px 48px; }
     }
 
     /* ==========================================================================
-       ★追加：社員の1週間（開閉式アコーディオン）のデザイン（ゴールドver）
+       ★追加：社員の1週間（開閉式アコーディオン）のデザイン（オレンジver）
     ========================================================================== */
     .schedule-section {
       padding: var(--sec-gap) 0;
     }
     .accordion-box {
       background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 215, 0, 0.4); /* ゴールドの枠線 */
+      border: 1px solid rgba(255, 157, 0, 0.4); /* オレンジの枠線 */
       border-radius: var(--radius);
       overflow: hidden;
     }
@@ -64,25 +123,32 @@
       justify-content: space-between;
       align-items: center;
       padding: 24px 32px;
-      background: rgba(255, 215, 0, 0.05); /* うっすらゴールド背景 */
+      background: rgba(255, 157, 0, 0.05); /* うっすらオレンジ背景 */
       cursor: pointer;
       transition: background 0.3s ease;
     }
     .accordion-header:hover {
-      background: rgba(255, 215, 0, 0.1);
+      background: rgba(255, 157, 0, 0.1);
     }
     .accordion-title {
       font-size: 1.4rem;
       font-weight: 700;
-      color: #ffd700; /* ゴールド文字 */
+      color: var(--accent-orange); /* オレンジ文字 */
       display: flex;
       align-items: center;
       gap: 12px;
     }
+    .accordion-title > span { line-height: 1.4; }
+    .accordion-title small {
+      display: block;
+      font-size: 0.65em;
+      font-weight: 500;
+      color: var(--text-main);
+    }
     .accordion-icon {
       font-size: 1.5rem;
       transition: transform 0.4s ease;
-      color: #ffd700;
+      color: var(--accent-orange);
     }
     .accordion-header.is-active .accordion-icon {
       transform: rotate(180deg);
@@ -99,7 +165,7 @@
     }
     .accordion-inner {
       padding: 32px;
-      border-top: 1px solid rgba(255, 215, 0, 0.2);
+      border-top: 1px solid rgba(255, 157, 0, 0.2);
     }
 
     /* 魅力アピールBOX（2列×2段に調整） */
@@ -117,7 +183,7 @@
       border-radius: var(--radius);
     }
     .highlight-item h4 {
-      color: #ffd700; /* ゴールド文字 */
+      color: var(--accent-orange); /* オレンジ文字 */
       font-size: 1rem;
       margin-bottom: 8px;
     }
@@ -135,7 +201,7 @@
     }
     .timeline-card {
       background: rgba(255, 255, 255, 0.03);
-      border-left: 4px solid #ffd700; /* 左の太線をゴールドに */
+      border-left: 4px solid var(--accent-orange); /* 左の太線をオレンジに */
       padding: var(--card-pad);
     }
     .timeline-card h4 {
@@ -147,7 +213,7 @@
       gap: 8px;
     }
     .timeline-card h4 > span:first-child{
-      background: #ffd700; /* 曜日の背景をゴールドに */
+      background: var(--accent-orange); /* 曜日の背景をオレンジに */
       color: #000;
       font-size: 0.8rem;
       padding: 2px 8px;
@@ -169,7 +235,7 @@
     .time-badge {
       width: 65px;
       font-weight: 700;
-      color: #ffd700; /* 時間部分をゴールドに */
+      color: var(--accent-orange); /* 時間部分をオレンジに */
       flex-shrink: 0;
     }
     .time-desc {
@@ -177,7 +243,7 @@
       font-size: 0.95rem;
     }
     .time-desc span.em {
-      color: #ffd700;
+      color: var(--accent-orange);
       font-weight: 700;
     }
 
@@ -193,12 +259,12 @@
       text-align: center;
       margin-top: 32px;
       padding-top: 24px;
-      border-top: 1px dashed rgba(255, 215, 0, 0.3); /* 上に点線を引いて区切る */
+      border-top: 1px dashed rgba(255, 157, 0, 0.3); /* 上に点線を引いて区切る */
     }
     .accordion-close-btn {
       background: transparent;
-      border: 1px solid #ffd700;
-      color: #ffd700;
+      border: 1px solid var(--accent-orange);
+      color: var(--accent-orange);
       padding: 12px 48px;
       font-size: 0.95rem;
       font-weight: 700;
@@ -208,7 +274,7 @@
       letter-spacing: 0.05em;
     }
     .accordion-close-btn:hover {
-      background: rgba(255, 215, 0, 0.1);
+      background: rgba(255, 157, 0, 0.1);
       transform: translateY(-2px);
     }
 
@@ -321,13 +387,25 @@
       .subpage-hero { padding: 120px 0 40px; }
       .subpage-title { font-size: 2.2rem; }
 
-      .recruit-intro-box { padding: 24px; margin-bottom: 20px; }
-      .recruit-main-catch { font-size: 1.25rem; margin-bottom: 20px; }
-      .recruit-intro-p { font-size: 0.95rem; line-height: 1.8; }
+      /* スマホも左右2列のまま、文字を画面幅に合わせて縮めます（縦に長くしない） */
+      .rc-top { grid-template-columns: 1.26fr 1fr; }
+      .rc-big { padding: 3.6vw 0 3.8vw 3.6vw; }
+      .rc-summer { padding-left: 4.6vw; }
+      .rc-label { font-size: 4.6vw; margin-bottom: 1vw; }
+      .rc-num { font-size: 13.6vw; }
+      .rc-unit { font-size: 5vw; }
+      .rc-over { font-size: 3.2vw; margin-left: 0.1em; }
+      .rc-stay { gap: 2.4vw 4vw; padding: 3.4vw 3.6vw; }
+      .rc-stay h2 { font-size: 6.2vw; }
+      .rc-stay p { font-size: 3.7vw; line-height: 1.45; }
+      .rc-people { width: 100%; gap: 0; justify-content: space-between; }
+      .rc-people svg { width: 5vw; height: 10vw; }
+      .rc-foot .rc-big { font-size: 4.6vw; padding-top: 2.6vw; padding-bottom: 2.8vw; gap: 0.35em; }
 
       /* アコーディオンのスマホ調整 */
       .accordion-header { padding: 16px 20px; }
       .accordion-title { font-size: 1.3rem; }
+      .accordion-title small { font-size: min(0.65em, 3.3vw); }
       .accordion-inner { padding: 20px; }
       .schedule-highlights { grid-template-columns: 1fr; gap: 12px; }
       .highlight-item { padding: 12px; }
@@ -369,7 +447,6 @@
     }
     /* 下線を引かない強調（場所の名前など、線を引くとかえって目立ちすぎるもの） */
     .recruit-table td strong.no-line { border-bottom: none; }
-    .recruit-intro-p strong,
     .highlight-item strong,
     .timeline-card strong,
     .recruit-table td strong {
@@ -388,7 +465,7 @@
   "@context": "https://schema.org/",
   "@type": "JobPosting",
   "title": "2tトラックドライバー（学校給食・日用品のルート配送）",
-  "description": "<p>2t車での学校給食・日用品のルート配送業務です。決まったルートを回るため道を覚えやすく、長距離はありません。日勤のみの配送です。</p>\n<h3>仕事内容</h3>\n<ul>\n<li>①学校給食への食品配送：神奈川県内（主に横浜市内）の学校へ、給食を配送する業務です。</li>\n<li>②日用品配送：神奈川県内のスーパー・ドラッグストアへ、日用雑貨を配送する業務です。</li>\n</ul>\n<p>※平均1日10〜20件程度（コースによる）／基本的に手積み・手降ろし作業となります。<br>※使用車両は2t標準アルミバン（ショート・ミドル・ロング）。全車にバックモニター・デジタコ・ドライブレコーダー・無線機を搭載しています。</p>\n<h3>この仕事の特長</h3>\n<ul>\n<li>長距離なし・日勤の配送のみ。決まったルートなので生活リズムが安定します。</li>\n<li>学校が休みになる7〜8月は、一律30日間の夏休みの取得が可能です。</li>\n<li>入社後、約2ヶ月間の同乗研修があります。異業種からの転職者も多数活躍しています。</li>\n<li>20代〜70代の29名が在籍（女性ドライバー2名）。平均勤続年数は17.6年です。</li>\n<li>帰社後の日報はスマホから送信。手書きの日報はありません。</li>\n</ul>\n<h3>応募資格</h3>\n<ul>\n<li>経験不問・学歴不問・年齢不問</li>\n<li>普通自動車免許をお持ちの方（準中型自動車免許をお持ちの方は歓迎します）</li>\n<li>準中型免許の資格取得支援制度があるため、普通免許のみの方も安心してご応募いただけます。</li>\n</ul>\n<h3>給与</h3>\n<p>月給 320,000円以上<br>※固定残業時間50時間分、および固定深夜時間30時間分を含みます。超過分は別途全額支給します。<br>※月平均の残業時間は19.4時間、深夜勤務時間は24.3時間です。<br>・昇給：年1回<br>・賞与：年2回（前年度実績：年間30万〜70万円）<br>・通勤手当（距離に応じて月額13,500円まで支給）<br>・家族手当（一律5,000円支給）</p>\n<h3>勤務時間</h3>\n<p>シフト制（年間変形労働時間制／月平均所定労働時間173.7時間）<br>①5:00〜17:00（休憩2〜3時間を含む）<br>②3:00〜12:00（休憩1時間を含む）<br>③3:00〜10:00（休憩1時間を含む）<br>※シフトにより勤務時間は変動します。無理のない運行管理を徹底しています。</p>\n<h3>休日・休暇</h3>\n<p>年間休日100日<br>・隔週週休2日（土曜日・日曜日 ※シフトによる出勤あり）<br>・夏季休暇（7〜8月の期間に、最大30日間の長期連休・分割取得が可能）<br>・有給休暇（勤続1年以上で20日付与）<br>・年末年始休暇4日間／夏季休暇5日（上記に含む）<br>・特別休暇制度あり</p>\n<h3>待遇・福利厚生</h3>\n<p>社会保険完備（雇用・労災・健康保険、厚生年金）／作業服・空調服貸与／社用スマートフォン貸与／健康診断の実施（年2回）／準中型免許の資格取得支援制度／試用期間1ヶ月（労働条件・給与等すべて同条件）</p>\n<h3>勤務地</h3>\n<p>本社営業所：神奈川県横浜市旭区下川井町2098-1<br>※車・バイク通勤OK（無料駐車場完備）<br>※保土ヶ谷バイパス「下川井インター」より車で1分、相鉄線「二俣川駅」より車で10分</p>",
+  "description": "<p>2t車での学校給食・日用品のルート配送業務です。決まったルートを回るため道を覚えやすく、長距離はありません。日勤のみの配送です。</p>\n<h3>仕事内容</h3>\n<ul>\n<li>①学校給食への食品配送：神奈川県内（主に横浜市内）の学校へ、給食を配送する業務です。</li>\n<li>②日用品配送：神奈川県内のスーパー・ドラッグストアへ、日用雑貨を配送する業務です。</li>\n</ul>\n<p>※平均1日10〜20件程度（コースによる）／基本的に手積み・手降ろし作業となります。<br>※使用車両は2t標準アルミバン（ショート・ミドル・ロング）。全車にバックモニター・デジタコ・ドライブレコーダー・無線機を搭載しています。</p>\n<h3>この仕事の特長</h3>\n<ul>\n<li>長距離なし・日勤の配送のみ。決まったルートなので生活リズムが安定します。</li>\n<li>学校が休みになる7〜8月は、一律30日間の夏休みの取得が可能です。</li>\n<li>入社後、約2ヶ月間の同乗研修があります。異業種からの転職者も多数活躍しています。</li>\n<li>20代〜70代の29名が在籍（女性ドライバー2名）。約70%が10年以上、約50%が20年以上勤務しています。</li>\n<li>帰社後の日報はスマホから送信。手書きの日報はありません。</li>\n</ul>\n<h3>応募資格</h3>\n<ul>\n<li>経験不問・学歴不問・年齢不問</li>\n<li>普通自動車免許をお持ちの方（準中型自動車免許をお持ちの方は歓迎します）</li>\n<li>準中型免許の資格取得支援制度があるため、普通免許のみの方も安心してご応募いただけます。</li>\n</ul>\n<h3>給与</h3>\n<p>月給 320,000円以上<br>※固定残業時間50時間分、および固定深夜時間30時間分を含みます。超過分は別途全額支給します。<br>※月平均の残業時間は19.4時間、深夜勤務時間は24.3時間です。<br>・昇給：年1回<br>・賞与：年2回（前年度実績：年間30万〜70万円）<br>・通勤手当（距離に応じて月額13,500円まで支給）<br>・家族手当（一律5,000円支給）</p>\n<h3>勤務時間</h3>\n<p>シフト制（年間変形労働時間制／月平均所定労働時間173.7時間）<br>①5:00〜17:00（休憩2〜3時間を含む）<br>②3:00〜12:00（休憩1時間を含む）<br>③3:00〜10:00（休憩1時間を含む）<br>※シフトにより勤務時間は変動します。無理のない運行管理を徹底しています。</p>\n<h3>休日・休暇</h3>\n<p>年間休日100日<br>・隔週週休2日（土曜日・日曜日 ※シフトによる出勤あり）<br>・夏季休暇（7〜8月の期間に、一律30日間の長期連休・分割取得が可能）<br>・有給休暇（勤続1年以上で20日付与）<br>・年末年始休暇4日間／夏季休暇5日（上記に含む）<br>・特別休暇制度あり</p>\n<h3>待遇・福利厚生</h3>\n<p>社会保険完備（雇用・労災・健康保険、厚生年金）／作業服・空調服貸与／社用スマートフォン貸与／健康診断の実施（年2回）／準中型免許の資格取得支援制度／試用期間1ヶ月（労働条件・給与等すべて同条件）</p>\n<h3>勤務地</h3>\n<p>本社営業所：神奈川県横浜市旭区下川井町2098-1<br>※車・バイク通勤OK（無料駐車場完備）<br>※保土ヶ谷バイパス「下川井インター」より車で1分、相鉄線「二俣川駅」より車で10分</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "有限会社晃和運輸",
@@ -425,7 +502,7 @@
   },
   "workHours": "シフト制（①5:00〜17:00 ②3:00〜12:00 ③3:00〜10:00）",
   "qualifications": "経験不問・学歴不問・年齢不問。普通自動車免許をお持ちの方（準中型自動車免許をお持ちの方は歓迎）。準中型免許の資格取得支援制度あり。",
-  "jobBenefits": "社会保険完備、賞与年2回、昇給年1回、通勤手当、家族手当、作業服・空調服貸与、社用スマートフォン貸与、健康診断年2回、準中型免許の資格取得支援制度、夏季休暇（最大30日間）",
+  "jobBenefits": "社会保険完備、賞与年2回、昇給年1回、通勤手当、家族手当、作業服・空調服貸与、社用スマートフォン貸与、健康診断年2回、準中型免許の資格取得支援制度、夏季休暇（一律30日間）",
   "industry": "運送業・物流",
   "directApply": true
 }
@@ -509,15 +586,33 @@
     <section class="recruit-intro-section">
       <div class="container">
         <div class="recruit-intro-box fade-up">
-          <div class="recruit-main-catch">
-            <span>◎一律「30日間」の夏休み</span><br>
-            <span>◎平均勤続年数「17.6年」</span><br>
-            <span>◎長距離無し！日勤の配送のみ</span><br>
+          <div class="rc-top">
+            <h2 class="rc-big rc-pay"><span class="rc-label">年収</span><span class="rc-num">400</span><span class="rc-unit">万円</span><span class="rc-over">以上</span></h2>
+            <h2 class="rc-big rc-summer"><span class="rc-label">夏休みは一律</span><span class="rc-num">30</span><span class="rc-unit">日間</span></h2>
           </div>
-          <p class="recruit-intro-p">
-            当社の最大の魅力は、<strong>圧倒的な「働きやすさ」</strong>にあります。<br>
-            学校が休みになる 7〜8 月には、<strong>一律30日間の夏休み</strong>が取得可能！ 長距離なしの日勤ルート配送だからこそ、自分の時間や家族との時間を大切にできます。
-          </p>
+          <div class="rc-stay">
+            <h2>定着率<br>抜群！</h2>
+            <div>
+              <p><b>約70%</b>が<b>10年以上</b>勤務</p>
+              <p><b>約50%</b>が<b>20年以上</b>勤務</p>
+            </div>
+            <div class="rc-people" aria-hidden="true">
+              <svg class="on" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg class="on" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg class="on" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg class="on" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg class="on" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg class="mid" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg class="mid" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+            </div>
+          </div>
+          <div class="rc-top rc-foot">
+            <h2 class="rc-big rc-pay"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M1 3h28v21H1zM31 9h8.5L47 17v7H31zM34 12v5h8.6L38.2 12z" fill-rule="evenodd"/><circle cx="11" cy="26" r="6" class="rim"/><circle cx="11" cy="26" r="4"/><circle cx="37" cy="26" r="6" class="rim"/><circle cx="37" cy="26" r="4"/></svg>長距離なし</h2>
+            <h2 class="rc-big rc-summer"><svg class="sun" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(0 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(45 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(90 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(135 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(180 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(225 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(270 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(315 24 24)"/></svg>日勤のみ</h2>
+          </div>
         </div>
       </div>
     </section>
@@ -534,7 +629,7 @@
                 <line x1="8" y1="2" x2="8" y2="6"></line>
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
-              <span>【タップ！】働き方のイメージ<span class="keep-text">（社員の1週間の例）</span></span>
+              <span>働き方のイメージ<small>社員の1週間の例（タップで見る）</small></span>
             </div>
             <div class="accordion-icon">▼</div>
           </div>
@@ -707,7 +802,7 @@
               <td>
                 <strong>年間休日100日</strong><br>
                 <div style="padding-left: 1em; text-indent: -1em;">・隔週週休2日（土曜日・日曜日 ※シフトによる出勤あり）</div><br>
-                <div style="padding-left: 1em; text-indent: -1em;">・<strong>夏季休暇</strong>（7〜8月の期間に、最大30日間の長期連休・分割取得が可能！）</div>
+                <div style="padding-left: 1em; text-indent: -1em;">・<strong>夏季休暇</strong>（7〜8月の期間に、一律30日間の長期連休・分割取得が可能！）</div>
                 <div style="padding-left: 1em; text-indent: -1em;">・有給休暇（勤続1年以上で20日付与）</div>
                 <div style="padding-left: 1em; text-indent: -1em;">・年末年始休暇：4日間 / 夏季休暇：5日（上記に含む）</div>
                 <div style="padding-left: 1em; text-indent: -1em;">・特別休暇制度あり</div>
