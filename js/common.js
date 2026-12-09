@@ -281,6 +281,7 @@ document.addEventListener("DOMContentLoaded", function() {
       document.body.style.position = 'fixed';
       document.body.style.width = '100%';
       document.body.style.overflow = 'hidden';
+      document.body.classList.add('menu-open');
     };
 
     const unlockScroll = () => {
@@ -288,6 +289,7 @@ document.addEventListener("DOMContentLoaded", function() {
       document.body.style.top = '';
       document.body.style.width = '';
       document.body.style.overflow = '';
+      document.body.classList.remove('menu-open');
       window.scrollTo(0, savedScrollY); // 見ていた位置に戻す
     };
 
@@ -314,6 +316,7 @@ document.addEventListener("DOMContentLoaded", function() {
     // 原因が何であれ「見た目は正常なのにスクロールできない」状態を自動で復旧させます。
     const releaseStuckScroll = () => {
       if (headerRight.classList.contains('is-active')) return;
+      document.body.classList.remove('menu-open');
       if (document.body.style.position === 'fixed' || document.body.style.overflow === 'hidden') {
         const y = parseInt(document.body.style.top || '0', 10) * -1;
         document.body.style.position = '';
@@ -368,6 +371,7 @@ document.addEventListener("DOMContentLoaded", function() {
   // トップでは「採用情報」「INNOVATION」の枠が画面に見えているあいだだけ消します
   const subBadges = document.querySelector('.sub-badges');
   if (subBadges) {
+    document.body.classList.add('has-subbar');
     const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
     const setBadge = (key, hide) => {
       const el = subBadges.querySelector(`[data-badge="${key}"]`);
@@ -424,8 +428,16 @@ document.addEventListener("DOMContentLoaded", function() {
     setTimeout(done, 2200); // animationend が来なかったときの保険
     document.body.appendChild(el);
   }
+  // スクロールの指の動きでは出さない（指を置いた瞬間に出すとスクロールの出だしが重くなるため、
+  // 動かさずに離した「タップ」の時だけ出す）
+  let start = null;
   document.addEventListener('pointerdown', (e) => {
-    if (e.button && e.button !== 0) return; // 右クリックなどは無視
+    start = (e.button && e.button !== 0) ? null : { x: e.clientX, y: e.clientY, t: e.timeStamp };
+  }, { passive: true });
+  document.addEventListener('pointercancel', () => { start = null; }, { passive: true });
+  document.addEventListener('pointerup', (e) => {
+    const s = start; start = null;
+    if (!s || Math.abs(e.clientX - s.x) > 10 || Math.abs(e.clientY - s.y) > 10 || e.timeStamp - s.t > 600) return;
     drop(e.clientX, e.clientY, false);
     drop(e.clientX, e.clientY, true);       // 少し遅れてもう1つ（雫の二重の輪）
   }, { passive: true });

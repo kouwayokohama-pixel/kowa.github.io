@@ -1095,7 +1095,7 @@ p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overvie
   .side-cta.gold { --c: #ffd700; }
   .side-cta.red { --c: var(--accent-red); }
   .side-cta.is-hidden,
-  body:has(.header-right.is-active) .side-cta { transform: translateX(110%); visibility: hidden; } /* メニューを開いている間も引っ込めます */
+  body.menu-open .side-cta { transform: translateX(110%); visibility: hidden; } /* メニューを開いている間も引っ込めます */
 }
 
 /* スマホ：画面の一番下に「求人募集中」「社内DXを推進中」を出し続ける帯
@@ -1109,10 +1109,9 @@ p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overvie
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     max-height: calc(60px + env(safe-area-inset-bottom));
     overflow: hidden;
-    background: rgba(5, 5, 5, 0.92);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    background: rgba(5, 5, 5, 0.97); /* すりガラスはスクロールが重くなるので使わない */
     border-top: 1px solid var(--border-color);
-    transition: max-height 0.45s ease, padding 0.45s ease, opacity 0.35s ease, border-color 0.45s ease;
+    transition: transform 0.45s ease, opacity 0.35s ease;
   }
   .sub-badges .hbadge {
     flex: 1 1 0; min-width: 0; margin: 0 4px;
@@ -1120,11 +1119,13 @@ p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overvie
     transition: flex-grow 0.45s ease, opacity 0.3s ease, margin 0.45s ease, padding 0.45s ease, border-width 0.45s ease;
   }
   .sub-badges .hbadge.is-off { flex-grow: 0.0001; opacity: 0; margin: 0; padding: 0; border-width: 0; pointer-events: none; }
-  .sub-badges.is-empty { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; border-color: transparent; }
+  .sub-badges.is-empty { transform: translateY(100%); opacity: 0; pointer-events: none; }
   .sub-badges.no-anim, .sub-badges.no-anim .hbadge { transition: none; }
-  body:has(.header-right.is-active) .sub-badges { display: none !important; }
-  body:has(.sub-badges:not(.is-empty)) { padding-bottom: calc(47px + env(safe-area-inset-bottom)); }
-  body:has(.sub-badges:not(.is-empty)) .side-cta { bottom: calc(66px + env(safe-area-inset-bottom)); }
+  /* body のクラスは common.js が付けます（:has はスクロール中の再計算が重いので使わない）。
+     帯が一時的に消えても余白は変えない（ページ全体の組み直しでカクつくため） */
+  body.menu-open .sub-badges { display: none !important; }
+  body.has-subbar { padding-bottom: calc(47px + env(safe-area-inset-bottom)); }
+  body.has-subbar .side-cta { bottom: calc(66px + env(safe-area-inset-bottom)); }
   /* メニューの中のバッジも、一番下に置きます */
   .header-right .menu-badges { order: 1; }
   @media (prefers-reduced-motion: reduce) { .sub-badges, .sub-badges .hbadge { transition: none; } }
