@@ -672,6 +672,18 @@
     .ir-foot svg { height: 1.05em; width: auto; fill: var(--accent-orange); }
     .ir-foot svg.sun { height: 1.25em; }
     .ir-foot .rim { fill: #0b0f12; }
+    /* 採用の枠：トラックの写真を暗く敷き、数字ごとにオレンジの細い枠のパネルに分ける */
+    .info-recruit { background: linear-gradient(rgba(8, 11, 14, 0.72), rgba(8, 11, 14, 0.84)), url(images/fleet.jpg) center 60% / cover; }
+    .ir-box { padding: 3cqw; gap: 2.2cqw; grid-template-rows: 1.25fr 1.45fr 0.72fr; }
+    .ir-box > div + div { border-top: 0; }
+    .ir-top, .ir-foot { grid-template-columns: 1fr 1fr; gap: 2.2cqw; padding: 0; }
+    .ir-top p, .ir-stay, .ir-foot span { border: 1px solid rgba(255, 157, 0, 0.45); border-radius: 6px; background: rgba(8, 11, 14, 0.72); }
+    .ir-top p { height: 100%; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; padding: 0 3.5cqw; }
+    .ir-top p + p { padding-left: 3.5cqw; }
+    .ir-top p + p::before { display: none; }
+    .ir-top p > span { flex-basis: 100%; margin-bottom: 1.2cqw; }
+    .ir-foot span { height: 100%; justify-content: center; }
+    .ir-foot span + span { padding-left: 0; }
   </style>
 </head>
 <body>
