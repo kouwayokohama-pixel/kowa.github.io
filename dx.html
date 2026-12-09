@@ -6,7 +6,7 @@
   <title>DX・自社開発システム｜横浜市旭区の運送会社｜有限会社晃和運輸</title>
   <meta name="description" content="有限会社晃和運輸（横浜市旭区）の自社開発アプリ・DX推進のご紹介。工場での検品自動化から納品管理、GPSリアルタイム運行管理、日報、勤怠・給与計算、車両整備まで9領域を自社で企画・開発・運用しています。汎用パッケージではなく、御社の現場に合わせたオーダーメイドでのご提供・共同開発を承ります。" />
   <link rel="canonical" href="https://kowa-yokohama.com/dx" />
-  <link rel="stylesheet" href="css/styles.css?v=20261026-1" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-1" />
 
   <style>
     /* ==========================================================================
@@ -86,38 +86,19 @@
       margin-bottom: 32px;
     }
 
-    .ih-row {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
-      align-items: stretch;
+    .ih-list { display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; }
+    .ih-list a {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 16px 2px 14px;
+      border: 1px solid rgba(255, 215, 0, 0.35); border-radius: var(--radius);
+      color: var(--text-main); font-size: 0.82rem; font-weight: 700; line-height: 1.2;
+      text-decoration: none; white-space: nowrap;
+      transition: border-color 0.3s ease, background 0.3s ease;
     }
-    .ih-step {
-      background: rgba(255, 215, 0, 0.06);
-      border: 1px solid var(--dx-gold);
-      border-radius: var(--radius);
-      padding: 22px 14px;
-      text-align: center;
-    }
-    .ih-head { display: block; }
-    .ih-icon { display: block; color: var(--dx-gold); margin-bottom: 10px; }
-    .ih-step b {
-      display: block;
-      color: var(--text-main);
-      font-size: 1.15rem;
-      font-weight: 900;
-      margin-bottom: 6px;
-      letter-spacing: 0.03em;
-    }
-    .ih-step small { display: block; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
-
-    .ih-arrow { display: flex; align-items: center; justify-content: center; padding: 0 10px; }
-    .ih-arrow::before {
-      content: '';
-      width: 0; height: 0;
-      border-top: 8px solid transparent;
-      border-bottom: 8px solid transparent;
-      border-left: 11px solid var(--dx-gold);
-    }
+    .ih-list a:hover { border-color: var(--dx-gold); background: rgba(255, 215, 0, 0.07); }
+    .ih-list svg { width: 28px; height: 28px; fill: none; stroke: var(--dx-gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .dx-inhouse h3 b { font-family: 'Montserrat', sans-serif; font-size: 1.7em; font-weight: 900; color: var(--dx-gold); line-height: 1; margin-right: 0.04em; }
+    .dx-card { scroll-margin-top: 130px; }
 
 
     /* --- 連携図 --- */
@@ -252,7 +233,7 @@
     }
     .fm-down { padding: 16px 0 6px; }
     /* 言葉のまとまりで折り返します。枠より長くなった時（文字を大きくした時など）だけ、そのまとまりの中で折り返します */
-    .dx-group-label .nw, .dx-flowchart .nw, .dx-cards-note .nw, .dx-card p .nw { display: inline-block; max-width: 100%; }
+    .dx-group-label .nw, .dx-inhouse .nw, .dx-group h3 .nw, .dx-why-card h4 .nw, .dx-offer h2 .nw, .dx-oneoff b .nw, .dx-flow-step .nw, .dx-flowchart .nw, .dx-cards-note .nw, .dx-card p .nw { display: inline-block; max-width: 100%; }
     /* 「給与管理システム」が1行に収まるよう、②の箱は左右の余白とアイコンとの間隔を少し詰めます */
     .fm-chain .fm-node { padding-left: 12px; padding-right: 12px; }
     .fm-chain .fm-head { gap: 8px; }
@@ -552,21 +533,10 @@
       .dx-inhouse { padding: 24px 16px; margin-bottom: 48px; }
       .dx-inhouse h3 { font-size: 1.4rem; margin-bottom: 16px; }
       .dx-inhouse .sub { font-size: .8rem; letter-spacing: -0.01em; margin-bottom: 20px; }
-      .ih-row { grid-template-columns: 1fr; }
-      .ih-arrow { padding: 9px 0; }
-      .ih-arrow::before { transform: rotate(90deg); }
-      .ih-step { padding: 13px 14px; }
-      .ih-head {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        margin-bottom: 4px;
-      }
-      .ih-icon { margin-bottom: 0; line-height: 0; }
-      .ih-icon svg { width: 24px; height: 24px; }
-      .ih-step b { font-size: 1.05rem; margin-bottom: 0; }
-      .ih-step small { font-size: 0.86rem; }
+      .ih-list { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .ih-list a { gap: 6px; padding: 11px 2px 10px; font-size: min(0.86rem, 3.5vw); }
+      .ih-list svg { width: 24px; height: 24px; }
+      .dx-card { scroll-margin-top: 80px; }
 
       .dx-flowchart { padding: 24px 16px; margin-bottom: 48px; }
       .dx-flowchart h3 { font-size: 1.3rem; }
@@ -642,11 +612,38 @@
 
       /* 拡大して幅が狭くなった時だけ見出しを小さくし、1〜2文字ずつの細切れを防ぎます（幅320px以上は今と同じ大きさ） */
       .dx-inhouse h3 { font-size: min(1.4rem, 7vw); }
-      .dx-flowchart h3, .dx-group h3 { font-size: min(1.3rem, 6.5vw); }
+      .dx-flowchart h3 { font-size: min(1.3rem, 6.5vw); }
+      .dx-group h3 { font-size: min(1.3rem, 6.3vw); }
       .dx-offer h2 { font-size: min(1.4rem, 7vw); }
       .fm-hub b { font-size: min(1.1rem, 5.5vw); }
       /* STEP4の説明：幅320pxでも「人の手で行う必要がありません。」が枠に収まる大きさにします（375px以上は今と同じ） */
-      .fm-hub small { font-size: min(0.95rem, 4.25vw); }
+      .fm-hub small { font-size: min(0.95rem, 4.1vw); }
+    }
+
+    /* --- スマホ表示の点検で直した所（2026/12/9） --- */
+    @media (max-width: 768px) {
+      /* GPSの絵：名前の長さで時刻の位置がずれないように */
+      .mock-row > span:first-child:has(+ .mock-muted + .mock-sw) { min-width: 4.5em; }
+    }
+    @media (max-width: 340px) {
+      .dx-flow-step { gap: 8px; padding: 12px; }
+      .dx-flow-step span { font-size: 0.8rem; }
+    }
+    @media (max-width: 360px) {
+      .mock-pay th { padding-left: 0; padding-right: 0; }
+      .mock-foot { font-size: 8px; }
+    }
+    @media (min-width: 769px) and (max-width: 900px) {
+      .dx-flow-step { padding: 16px 6px; }
+      /* 3枚を2列に並べる時、最後の1枚は中央に置きます */
+      .dx-cards:not(.two) > .dx-card:last-child { grid-column: 1 / -1; width: calc(50% - 12px); justify-self: center; }
+    }
+    @media (min-width: 769px) and (max-width: 960px) {
+      .mock-row > span:first-child:has(+ .mock-muted + .mock-sw) { min-width: 4.5em; }
+    }
+    @media (max-width: 310px) { .mock-pay { font-size: 7px; } }
+    @media (min-width: 769px) and (max-width: 1000px) {
+      .ih-list { grid-template-columns: repeat(5, 1fr); }
     }
   </style>
 </head>
@@ -669,7 +666,7 @@
             </div>
             <div class="header-contact">
               <a href="tel:045-954-3111" class="header-action-btn">TEL: 045-954-3111</a>
-              <a href="/contact" class="header-action-btn" id="nav-btn-contact">✉️ お問い合わせ</a>
+              <a href="/contact" class="header-action-btn" id="nav-btn-contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>お問い合わせ</a>
             </div>
           </div>
 
@@ -739,56 +736,20 @@
 
         <!-- ===================== 自社完結フロー ===================== -->
         <div class="dx-inhouse fade-up">
-          <h3>企画から運用まで、<em>すべて自社で完結</em></h3>
-          <p class="sub">外注も、既製パッケージの購入もしていません</p>
+          <h3><b>9</b>つのシステムを、<em>すべて自社で開発</em></h3>
+          <p class="sub">外注も、<span class="nw">既製パッケージの購入もしていません</span></p>
 
-          <div class="ih-row">            <div class="ih-step">
-              <div class="ih-head">
-                <span class="ih-icon">
-                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
-                  </svg>
-                </span>
-                <b>企画</b>
-              </div>
-              <small>困り事を抽出</small>
-            </div>
-            <div class="ih-arrow"></div>
-            <div class="ih-step">
-              <div class="ih-head">
-                <span class="ih-icon">
-                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>
-                  </svg>
-                </span>
-                <b>設計・開発</b>
-              </div>
-              <small>自社で仕様決定</small>
-            </div>
-            <div class="ih-arrow"></div>
-            <div class="ih-step">
-              <div class="ih-head">
-                <span class="ih-icon">
-                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>
-                  </svg>
-                </span>
-                <b>導入</b>
-              </div>
-              <small>現場の声を聞く</small>
-            </div>
-            <div class="ih-arrow"></div>
-            <div class="ih-step">
-              <div class="ih-head">
-                <span class="ih-icon">
-                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-                  </svg>
-                </span>
-                <b>運用</b>
-              </div>
-              <small>改善し続ける</small>
-            </div>
+          <!-- 押すと下の紹介へ飛びます。紹介を増減したら、ここと見出しの「9」も直すこと -->
+          <div class="ih-list">
+            <a href="#sys-1-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>GPS</span></a>
+            <a href="#sys-1-2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/></svg><span>日報</span></a>
+            <a href="#sys-1-3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5l-6 6a1.8 1.8 0 0 0 2.6 2.6l6-6a4 4 0 0 0 5-5.4l-2.5 2.5-2.2-.4-.4-2.2z"/></svg><span>車両整備</span></a>
+            <a href="#sys-1-4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg><span>無線</span></a>
+            <a href="#sys-2-2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><span>点呼・勤怠</span></a>
+            <a href="#sys-2-3"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 4 12 12 18 4"/><line x1="12" y1="12" x2="12" y2="21"/><line x1="7" y1="13" x2="17" y2="13"/><line x1="7" y1="17" x2="17" y2="17"/></svg><span>給与計算</span></a>
+            <a href="#sys-3-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg><span>出荷検品</span></a>
+            <a href="#sys-3-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><polyline points="3 8 12 13 21 8"/><line x1="12" y1="13" x2="12" y2="21"/></svg><span>納品</span></a>
+            <a href="#sys-3-3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><polyline points="6 13 10 9 13 12 18 7"/><line x1="8" y1="21" x2="16" y2="21"/></svg><span>進捗管理</span></a>
           </div>
 
         </div>
@@ -805,7 +766,7 @@
             </svg>
               <span class="dx-why-num">POINT 01</span>
             </div>
-            <h4>現場の人間が、設計・開発</h4>
+            <h4><span class="nw">現場の人間が、</span><span class="nw">設計・開発</span></h4>
             <p>実際にトラックに乗り、荷物を運ぶ<strong>ドライバーがそのまま開発を担当</strong>。<strong>現場が本当に困っていることだけ</strong>を形にできます。</p>
           </div>
           <div class="dx-why-card">
@@ -815,7 +776,7 @@
             </svg>
               <span class="dx-why-num">POINT 02</span>
             </div>
-            <h4>「使いにくい」が即日直る</h4>
+            <h4><span class="nw">「使いにくい」が</span><span class="nw">即日直る</span></h4>
             <p>「ここをこうしてほしい」という<strong>声を、その日のうちに反映</strong>。外注なら数週間かかる修正も待ち時間がなく、使いながら育てていけます。</p>
           </div>
           <div class="dx-why-card">
@@ -834,13 +795,13 @@
         <h2 class="section-title fade-up title-gold">Our Systems<span>自社開発システム</span></h2>
 
         <div class="dx-group fade-up">
-          <div class="dx-group-label">① 自社の現場で毎日使っているシステム</div>
-          <h3>運行・勤怠・車両・連絡手段も、すべて自社アプリで完結！</h3>
+          <div class="dx-group-label">① 自社の現場で<span class="nw">毎日使っている</span><span class="nw">システム</span></div>
+          <h3>運行・勤怠・車両・<span class="nw">連絡手段も、</span><span class="nw">すべて</span><span class="nw">自社アプリで完結！</span></h3>
         </div>
 
         <div class="dx-cards two fade-up">
           <!-- 04 GPS -->
-          <div class="dx-card">
+          <div class="dx-card" id="sys-1-1">
             <div class="dx-card-shot">
               <div class="mock">
                 <div class="mock-screen">
@@ -879,7 +840,7 @@
           </div>
 
           <!-- 05 日報 -->
-          <div class="dx-card">
+          <div class="dx-card" id="sys-1-2">
             <div class="dx-card-shot">
               <div class="mock">
                 <div class="mock-screen">
@@ -912,7 +873,7 @@
           </div>
 
           <!-- 06 整備 -->
-          <div class="dx-card">
+          <div class="dx-card" id="sys-1-3">
             <div class="dx-card-shot">
               <div class="mock">
                 <div class="mock-screen">
@@ -963,7 +924,7 @@
           </div>
 
           <!-- 07 無線 -->
-          <div class="dx-card">
+          <div class="dx-card" id="sys-1-4">
             <div class="dx-card-shot">
               <div class="mock">
                 <div class="mock-screen-dark">
@@ -1000,7 +961,7 @@
         <!-- ===================== ② 日報・勤怠・給与の連携 ===================== -->
         <div class="dx-group fade-up">
           <div class="dx-group-label">② 日報・勤怠・給与管理の<span class="nw">システム</span></div>
-          <h3>タッチ1回の打刻から、月末の給与計算までつながる</h3>
+          <h3><span class="nw">タッチ1回の打刻から、</span><span class="nw">月末の給与計算までつながる</span></h3>
         </div>
 
         <div class="dx-flowchart fade-up">
@@ -1069,7 +1030,7 @@
 
         <div class="dx-cards two has-note fade-up">
           <!-- 2-2 点呼記録簿（事務所のPC画面なので横長） -->
-          <div class="dx-card">
+          <div class="dx-card" id="sys-2-2">
             <div class="dx-card-shot">
               <div class="mock mock-pc">
                 <div class="mock-win"><i></i><i></i><i></i></div>
@@ -1108,7 +1069,7 @@
           </div>
 
           <!-- 2-3 給与管理システム（事務所のPC画面なので横長） -->
-          <div class="dx-card">
+          <div class="dx-card" id="sys-2-3">
             <div class="dx-card-shot">
               <div class="mock mock-pc">
                 <div class="mock-win"><i></i><i></i><i></i></div>
@@ -1147,12 +1108,12 @@
         <p class="dx-cards-note fade-up">※ 日報アプリについては<span class="nw">「SYSTEM 1-2」をご覧ください。</span></p>
 
         <div class="dx-group fade-up">
-          <div class="dx-group-label">③ 取引先企業様へご提供したシステム</div>
-          <h3>検品・納品・進捗管理を行うシステム</h3>
+          <div class="dx-group-label">③ 取引先企業様へ<span class="nw">ご提供した</span><span class="nw">システム</span></div>
+          <h3>検品・納品・進捗管理を<span class="nw">行うシステム</span></h3>
         </div>
 
         <div class="dx-flowchart fade-up">
-          <h3>工場の「検品」も、配送先の「納品」も、事務所でそのまま見える</h3>
+          <h3>工場の「検品」も、<span class="nw">配送先の「納品」も、</span><span class="nw">事務所で</span><span class="nw">そのまま見える</span></h3>
           <p class="sub">現場で読み取った情報がすぐ事務所に届くので、電話で確認する必要がありません</p>
 
           <div class="fm-row">
@@ -1180,7 +1141,7 @@
                 </span>
                 <b>配送先で納品</b>
               </div>
-              <small>スマートフォンでQRを読み取り</small>
+              <small><span class="nw">スマートフォンで</span><span class="nw">QRを読み取り</span></small>
             </div>
           </div>
 
@@ -1199,14 +1160,14 @@
               </svg>
               <span>事務所</span>
             </div>
-            <b>データがリアルタイム反映</b>
+            <b><span class="nw">データが</span><span class="nw">リアルタイム反映</span></b>
             <small><span class="nw">「工場の出荷数」と</span><span class="nw">「配送先の納品数」を</span><span class="nw">システムで見比べて管理し、</span><span class="nw">異常をすぐに検知できます。</span></small>
           </div>
         </div>
 
         <div class="dx-cards fade-up">
           <!-- 01 検品 -->
-          <div class="dx-card">
+          <div class="dx-card" id="sys-3-1">
             <div class="dx-card-shot">
               <div class="mock mock-wide">
                 <div class="mock-screen">
@@ -1243,7 +1204,7 @@
           </div>
 
           <!-- 02 納品 -->
-          <div class="dx-card">
+          <div class="dx-card" id="sys-3-2">
             <div class="dx-card-shot">
               <div class="mock">
                 <div class="mock-screen">
@@ -1298,7 +1259,7 @@
           </div>
 
           <!-- 03 モニター -->
-          <div class="dx-card">
+          <div class="dx-card" id="sys-3-3">
             <div class="dx-card-shot">
               <div class="mock mock-wide">
                 <div class="mock-screen">
@@ -1353,11 +1314,11 @@
 
         <!-- ===================== ご提供 ===================== -->
         <div class="dx-offer fade-up">
-          <h2>これらの仕組みを、御社にもご提供できます</h2>
+          <h2>これらの仕組みを、<span class="nw">御社にも</span><span class="nw">ご提供できます</span></h2>
 
           <div class="dx-oneoff">
             <span class="dx-oneoff-label">ORDER MADE</span>
-            <b>汎用パッケージではなく、1社ごとに一からつくります。</b>
+            <b>汎用パッケージではなく、<span class="nw">1社ごとに</span><span class="nw">一からつくります。</span></b>
           </div>
 
           <p class="dx-offer-lead">
@@ -1370,9 +1331,9 @@
           </p>
 
           <div class="dx-flow">
-            <div class="dx-flow-step"><b>STEP 01</b><span>ご相談・ヒアリング</span></div>
+            <div class="dx-flow-step"><b>STEP 01</b><span>ご相談・<span class="nw">ヒアリング</span></span></div>
             <div class="dx-flow-step"><b>STEP 02</b><span>課題整理・ご提案</span></div>
-            <div class="dx-flow-step"><b>STEP 03</b><span>試験導入・現場テスト</span></div>
+            <div class="dx-flow-step"><b>STEP 03</b><span>試験導入・<span class="nw">現場テスト</span></span></div>
             <div class="dx-flow-step"><b>STEP 04</b><span>本稼働・継続改善</span></div>
           </div>
         </div>
@@ -1396,7 +1357,10 @@
     </section>
   </main>
 
+  <!-- スマホの右下に出す縦長ボタン（js/common.js が .dx-cta まで来たら消します） -->
+  <a href="/contact" class="side-cta gold" data-hide-at=".dx-cta">開発を相談</a>
+
   <div id="footer-placeholder"></div>
-  <script src="js/common.js?v=20261026-1"></script>
+  <script src="js/common.js?v=20261209-1"></script>
 </body>
 </html>

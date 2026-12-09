@@ -8,7 +8,7 @@
   <meta name="description" content="【横浜市旭区】有限会社晃和運輸の採用情報です。2tトラックドライバー（正社員）を求人募集中！長距離なし・日勤のみのルート配送。30日間の夏休みや充実の資格取得支援など、圧倒的な働きやすさが自慢です。未経験者も大歓迎！" />
   <link rel="canonical" href="https://kowa-yokohama.com/recruit" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261026-1" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-1" />
 
   <style>
     /* --- 採用トップ：メッセージ＆アピールエリア --- */
@@ -454,6 +454,23 @@
       font-weight: 700;
       border-bottom: 1px solid var(--accent-orange);
     }
+
+    /* --- スマホ表示の点検で直した所（2026/12/9） --- */
+    .recruit-table .keep-text { text-indent: 0; }
+    @media (max-width: 480px) {
+      /* 曜日の札は全部「見出しの上」に揃えます（横に付くカードと混ざっていたため） */
+      .timeline-card h4 { flex-direction: column; align-items: flex-start !important; }
+      .time-badge { width: 56px; }
+    }
+    @media (max-width: 374px) {
+      .shift-row .keep-text { display: block; } /* ①②③を全部2行に揃えます */
+    }
+    @media (max-width: 340px) {
+      .apply-note br { display: none; }
+    }
+    .highlight-item h4 { display: flex; align-items: flex-start; }
+    .highlight-item h4 .ico { margin-top: 0.22em; }
+    #apply { scroll-margin-top: 70px; }
   </style>
   <!-- ===== Googleしごと検索（Google for Jobs）用の求人情報 =====
        ページ内の「募集要項」と同じ内容を、Googleが読み取れる形で記載しています。
@@ -527,7 +544,7 @@
             </div>
             <div class="header-contact">
               <a href="tel:045-954-3111" class="header-action-btn">TEL: 045-954-3111</a>
-              <a href="/contact" class="header-action-btn" id="nav-btn-contact">✉️ お問い合わせ</a>
+              <a href="/contact" class="header-action-btn" id="nav-btn-contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>お問い合わせ</a>
             </div>
           </div>
 
@@ -585,6 +602,7 @@
 
     <section class="recruit-intro-section">
       <div class="container">
+        <h2 class="section-title fade-up title-orange">Requirements<span>募集要項</span></h2>
         <div class="recruit-intro-box fade-up">
           <div class="rc-top">
             <h2 class="rc-big rc-pay"><span class="rc-label">年収</span><span class="rc-num">400</span><span class="rc-unit">万円</span><span class="rc-over">以上</span></h2>
@@ -642,11 +660,11 @@
                 
                 <div class="timeline-card">
                   <h4><span>月・水・金</span> 学校給食のルート配送</h4>
-                  <div class="time-row"><div class="time-badge">05:00</div><div class="time-desc">出勤・点呼（車・バイク通勤OK！）</div></div>
+                  <div class="time-row"><div class="time-badge">05:00</div><div class="time-desc">出勤・点呼<span class="keep-text">（車・バイク<span class="keep-text">通勤OK！）</span></span></div></div>
                   <div class="time-row"><div class="time-badge">06:30</div><div class="time-desc">積込・配達開始</div></div>
-                  <div class="time-row"><div class="time-badge">10:00</div><div class="time-desc"><span class="em">配達終了・休憩<br class="sp-only">（約3時間のフリータイム！）</span></div></div>
-                  <div class="time-row"><div class="time-badge">13:00</div><div class="time-desc">専用Boxの回収開始</div></div>
-                  <div class="time-row"><div class="time-badge">17:00</div><div class="time-desc">帰社・退社<br class="sp-only">（<span class="em">スマホで日報送信！</span>）</div></div>
+                  <div class="time-row"><div class="time-badge">10:00</div><div class="time-desc"><span class="em">配達終了・休憩<br class="sp-only">（約3時間の<span class="keep-text">フリータイム！）</span></span></div></div>
+                  <div class="time-row"><div class="time-badge">13:00</div><div class="time-desc">専用Boxの<span class="keep-text">回収開始</span></div></div>
+                  <div class="time-row"><div class="time-badge">17:00</div><div class="time-desc">帰社・退社<br class="sp-only">（<span class="em">スマホで<span class="keep-text">日報送信！</span></span>）</div></div>
                 </div>
 
                 <div class="timeline-card">
@@ -654,14 +672,14 @@
                   <div class="time-row"><div class="time-badge">03:00</div><div class="time-desc">出勤・点呼</div></div>
                   <div class="time-row"><div class="time-badge">05:00</div><div class="time-desc">積込・配達開始</div></div>
                   <div class="time-row"><div class="time-badge">09:00</div><div class="time-desc">休憩（約1時間）</div></div>
-                  <div class="time-row"><div class="time-badge">12:00</div><div class="time-desc">帰社・退社<br class="sp-only">（<span class="em">午後はプライベートの時間！</span>）</div></div>
+                  <div class="time-row"><div class="time-badge">12:00</div><div class="time-desc">帰社・退社<br class="sp-only">（<span class="em">午後は<span class="keep-text">プライベートの</span><span class="keep-text">時間！</span></span>）</div></div>
                 </div>
 
                 <div class="timeline-card">
-                  <h4><span>木曜日</span> <span class="keep-text">学校給食のルート配送（半日）</span></h4>
-                  <div class="time-row"><div class="time-badge">03:00</div><div class="time-desc">出勤・点呼・そのまま配達開始！</div></div>
+                  <h4><span>木曜日</span> <span class="keep-text">学校給食の<span class="keep-text">ルート配送（半日）</span></span></h4>
+                  <div class="time-row"><div class="time-badge">03:00</div><div class="time-desc">出勤・点呼・<span class="keep-text">そのまま配達開始！</span></div></div>
                   <div class="time-row"><div class="time-badge">07:00</div><div class="time-desc">休憩（45分）</div></div>
-                  <div class="time-row"><div class="time-badge">10:00</div><div class="time-desc">帰社・退社<br class="sp-only">（<span class="em">午前中で仕事終了！</span>）</div></div>
+                  <div class="time-row"><div class="time-badge">10:00</div><div class="time-desc">帰社・退社<br class="sp-only">（<span class="em">午前中で<span class="keep-text">仕事終了！</span></span>）</div></div>
                 </div>
 
                 <div class="timeline-card" style="border-left-color: var(--accent-cyan); background: rgba(0, 229, 255, 0.05);">
@@ -685,19 +703,19 @@
               
               <div class="schedule-highlights">
                 <div class="highlight-item">
-                  <h4>🗓 月の出勤日は「希望休」を考慮！</h4>
+                  <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>月の出勤日は<span class="keep-text">「希望休」を考慮！</span></span></h4>
                   <p>前月までに希望の休みを申請していただき、それに沿って翌月のシフトが組まれるため、予定が立てやすい環境です。</p>
                 </div>
                 <div class="highlight-item">
-                  <h4>📱 面倒な手書き日報はゼロ！</h4>
+                  <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span>面倒な<span class="keep-text">手書き日報はゼロ！</span></span></h4>
                   <p>当社はDX推進中！帰社後はアルコールチェックをしてスマホから日報をピッとお手軽送信。面倒な事務作業がありません。</p>
                 </div>
                 <div class="highlight-item">
-                  <h4>⏰ 休憩時間の使い方は完全自由！</h4>
+                  <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>休憩時間の使い方は<span class="keep-text">完全自由！</span></span></h4>
                   <p>買い物に行く、ご飯を食べる、トラックで仮眠を取る…休憩時間は自由に過ごしてリフレッシュしています。</p>
                 </div>
                 <div class="highlight-item">
-                  <h4>🌴 30日間の超・大型連休！</h4>
+                  <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></svg><span>30日間の超・大型連休！</span></h4>
                   <p>学校給食の配達がメインだからこそ、夏休みに合わせて大型連休が取れます。家族旅行や趣味を思い切り楽しめます！</p>
                 </div>
               </div>
@@ -725,17 +743,16 @@
 
     <section class="requirements-section">
       <div class="container">
-        <h2 class="section-title fade-up title-orange">Requirements<span>募集要項</span></h2>
         
         <div class="recruit-table-wrapper fade-up">
           <table class="recruit-table">
             <tr>
               <th>職種・仕事内容</th>
               <td>
-                <strong>2tトラックドライバー（正社員）</strong><br><br>
+                <strong>2tトラックドライバー<span class="keep-text">（正社員）</span></strong><br><br>
                 2t車での学校給食や日用品のルート配送です。下記2つの業務があります。<br>
-                <div style="padding-left: 1.2em; text-indent: -1.2em;">①学校給食への食品配送：神奈川県内（主に横浜市内）へ、学校給食の配送業務</div>
-                <div style="padding-left: 1.2em; text-indent: -1.2em;">②日用品配送：神奈川県内のスーパー・ドラッグストアへ、日用雑貨の配送業務</div><br>
+                <div class="shift-row" style="padding-left: 1.2em; text-indent: -1.2em;">①学校給食への食品配送：神奈川県内（主に横浜市内）へ、学校給食の配送業務</div>
+                <div class="shift-row" style="padding-left: 1.2em; text-indent: -1.2em;">②日用品配送：神奈川県内のスーパー・ドラッグストアへ、日用雑貨の配送業務</div><br>
                 <p class="table-note">※平均1日10〜20件程度（コースによる）<br></p>
                 <p class="table-note">※基本的に手積み・手降ろし作業となります。<br></p>
                 <p class="table-note">※全車にバックモニター、デジタコ、ドライブレコーダー、無線機を搭載。</p>
@@ -788,11 +805,13 @@
                 <div style="padding-left: 1em; text-indent: -1em; color: var(--text-muted); font-size: 0.95rem; margin-top: 4px; margin-bottom: 12px;">
                   （年間変形労働時間制 / 月平均所定労働時間 173.7時間）
                 </div>
-                <div style="padding-left: 1.2em; text-indent: -1.2em;">① 5:00 〜 17:00 （休憩2〜3時間を含む）</div>
-                <div style="padding-left: 1.2em; text-indent: -1.2em;">② 3:00 〜 12:00 （休憩1時間を含む）</div>
-                <div style="padding-left: 1.2em; text-indent: -1.2em;">③ 3:00 〜 10:00 （休憩1時間を含む）</div><br>
+                <div class="shift-row" style="padding-left: 1.2em; text-indent: -1.2em;">① 5:00 〜 17:00 <span class="keep-text">（休憩2〜3時間を含む）</span></div>
+                <div class="shift-row" style="padding-left: 1.2em; text-indent: -1.2em;">② 3:00 〜 12:00 <span class="keep-text">（休憩1時間を含む）</span></div>
+                <div class="shift-row" style="padding-left: 1.2em; text-indent: -1.2em;">③ 3:00 〜 10:00 <span class="keep-text">（休憩1時間を含む）</span></div><br>
                 <div class="table-note">
-                  ※シフトにより勤務時間は変動します。<br>
+                  ※シフトにより勤務時間は変動します。
+                </div>
+                <div class="table-note">
                   ※無理のない運行管理を徹底しています。
                 </div>
               </td>
@@ -811,7 +830,7 @@
             <tr>
               <th>待遇・福利厚生</th>
               <td>
-                ・社会保険完備<br><p style="padding-left: 1em; text-indent: -1em;">（雇用・労災・健康保険、厚生年金）<br></p>
+                ・社会保険完備<br><p style="padding-left: 1em; text-indent: -1em;">（雇用・労災・健康保険、<span class="keep-text">厚生年金）</span><br></p>
                 ・作業服・空調服貸与<br>
                 ・社用スマートフォン貸与<br>
                 ・健康診断の実施（年2回）<br>
@@ -831,23 +850,23 @@
       </div>
     </section>
 
-    <section class="apply-section">
+    <section class="apply-section" id="apply">
       <div class="container">
         <div class="apply-banner fade-up">
           <h2 class="apply-title">ご応募・お問い合わせ</h2>
           <p class="apply-desc">
-            <span style="display: inline-block;">◎トラックの運転に興味がある方、</span>
+            <span style="display: inline-block;">◎トラックの運転に<span class="keep-text">興味がある方、</span></span>
             <span style="display: inline-block;">◎今の働き方を変えたい方、</span>
             <span style="display: inline-block;">きっかけは何でも構いません。</span><br>
-            <span style="display: inline-block;">あなたとお会いできるのを、楽しみに待っています！</span>
+            <span style="display: inline-block;">あなたとお会いできるのを、<span class="keep-text">楽しみに待っています！</span></span>
           </p>
           
           <div class="apply-btns">
             <div class="btn-wrapper">
               <a href="/contact" class="apply-btn btn-web">
-                ✉️ WEBからのご応募
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>WEBからのご応募
               </a>
-              <div class="apply-note">※ご応募から<strong>10日以内</strong>に担当者より<br>お返事いたします。</div>
+              <div class="apply-note">※ご応募から<strong>10日以内</strong>に<span class="keep-text">担当者より</span><br>お返事いたします。</div>
             </div>
             
             <div class="btn-wrapper">
@@ -855,7 +874,7 @@
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                 045-954-3111
               </a>
-              <div class="apply-note">（受付時間 8:30 - 19:00 / 採用担当：野村）</div>
+              <div class="apply-note">（受付時間 8:30 - 19:00 / <span class="keep-text">採用担当：野村）</span></div>
             </div>
           </div>
 
@@ -864,8 +883,11 @@
     </section>
   </main>
 
+  <!-- スマホの右下に出す縦長ボタン（js/common.js が #apply まで来たら消します） -->
+  <a href="#apply" class="side-cta " data-hide-at="#apply">応募する</a>
+
   <div id="footer-placeholder"></div>
-  <script src="js/common.js?v=20261026-1"></script>
+  <script src="js/common.js?v=20261209-1"></script>
 
   <script>
     function toggleAccordion(element) {

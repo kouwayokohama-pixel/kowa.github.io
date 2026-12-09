@@ -7,14 +7,14 @@
   <meta name="description" content="有限会社晃和運輸によく寄せられるご質問（FAQ）にお答えします。未経験からのドライバー応募、準中型免許の資格取得支援、夏休みの取得、長距離配送の有無など、採用に関する疑問はこちらをご覧ください。" />
   <link rel="canonical" href="https://kowa-yokohama.com/faq" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261026-1" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-1" />
 
   <style>
     /* ==========================================================================
        ★追加：FAQ専用の「紫（パープル）」のテーマカラーを定義
     ========================================================================== */
     :root {
-      --accent-purple: #b026ff; /* サイバー感のあるネオンパープル */
+      --accent-purple: #c875ff; /* サイバー感のあるネオンパープル */
     }
 
     /* 見出し下の「採用・業務に関する〜」を紫色にするためのクラス */
@@ -35,7 +35,7 @@
 
     /* 開閉式アコーディオン（details/summary） */
     .faq-item {
-      background: rgba(176, 38, 255, 0.02); /* シアンから紫に変更 */
+      background: rgba(200, 117, 255, 0.02); /* シアンから紫に変更 */
       border: 1px solid var(--border-color);
       border-left: 4px solid var(--accent-purple); /* シアンから紫に変更 */
       border-radius: var(--radius);
@@ -43,8 +43,8 @@
       transition: all 0.3s ease;
     }
     .faq-item:hover {
-      border-color: rgba(176, 38, 255, 0.5); /* シアンから紫に変更 */
-      background: rgba(176, 38, 255, 0.05); /* シアンから紫に変更 */
+      border-color: rgba(200, 117, 255, 0.5); /* シアンから紫に変更 */
+      background: rgba(200, 117, 255, 0.05); /* シアンから紫に変更 */
     }
     
     /* 質問部分（タップできるエリア） */
@@ -142,6 +142,9 @@
       .faq-answer::before { left: 16px; font-size: 1.2rem; }
       .faq-support { padding: 24px; }
     }
+    @media (max-width: 768px) {
+      .faq-support p { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+    }
   </style>
 </head>
 <body>
@@ -162,7 +165,7 @@
             </div>
             <div class="header-contact">
               <a href="tel:045-954-3111" class="header-action-btn">TEL: 045-954-3111</a>
-              <a href="/contact" class="header-action-btn" id="nav-btn-contact">✉️ お問い合わせ</a>
+              <a href="/contact" class="header-action-btn" id="nav-btn-contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>お問い合わせ</a>
             </div>
           </div>
 
@@ -224,7 +227,7 @@
         <h2 class="section-title fade-up title-purple">Q&A<span>採用・業務に関するご質問</span></h2> <div class="faq-container fade-up">
           
           <details class="faq-item">
-            <summary class="faq-question">トラックの運転が未経験でも応募できますか？</summary>
+            <summary class="faq-question">トラックの運転が未経験でも<span class="keep-text">応募できますか？</span></summary>
             <div class="faq-answer">
               <strong>はい、未経験の方も大歓迎です！</strong><br>
               入社後、約2ヶ月間の手厚い同乗研修をご用意しています。ベテランの先輩社員が横に乗り、運転のコツから配送ルート、荷物の扱い方までイチから丁寧にお教えしますので、異業種からの転職でも安心してスタートできます。
@@ -232,7 +235,7 @@
           </details>
 
           <details class="faq-item">
-            <summary class="faq-question">「準中型免許」を持っていませんが大丈夫ですか？</summary>
+            <summary class="faq-question">「準中型免許」を持っていませんが<span class="keep-text">大丈夫ですか？</span></summary>
             <div class="faq-answer">
               普通自動車免許（MT車）をお持ちであれば問題ありません。<br>
               当社には<strong>免許の資格取得支援制度</strong>がありますので、普通免許のみの方も安心してご応募ください。入社後に働きながらステップアップすることが可能です。
@@ -240,7 +243,7 @@
           </details>
 
           <details class="faq-item">
-            <summary class="faq-question">「一律30日間の夏休み」とはどういうことですか？</summary>
+            <summary class="faq-question">「一律30日間の夏休み」とは<span class="keep-text">どういうことですか？</span></summary>
             <div class="faq-answer">
               当社のメイン業務の一つに「学校給食の配送」があります。<br>
               そのため、学校が夏休みに入る7月〜8月の期間は、公休・季節休・会社指定日を組み合わせることで、<strong>合計30日間の休日取得が可能</strong>となります。まとめて取得することも、分割して自分のペースで休むことも可能です。
@@ -248,7 +251,7 @@
           </details>
 
           <details class="faq-item">
-            <summary class="faq-question">長距離の配送や、深夜の運転はありますか？</summary>
+            <summary class="faq-question">長距離の配送や、深夜の運転は<span class="keep-text">ありますか？</span></summary>
             <div class="faq-answer">
               <strong>長距離配送は一切ありません。</strong><br>
               配送エリアは横浜市内を中心とした神奈川県内がメインです。また、勤務時間はシフト制（例：5:00〜17:00 / 3:00〜12:00等）となっており、月平均の残業時間も約19.4時間と、無理のない運行管理を徹底しています。
@@ -256,14 +259,14 @@
           </details>
 
           <details class="faq-item">
-            <summary class="faq-question">車やバイクでの通勤は可能ですか？</summary>
+            <summary class="faq-question">車やバイクでの通勤は<span class="keep-text">可能ですか？</span></summary>
             <div class="faq-answer">
               はい、可能です。本社営業所には<strong>無料の駐車場を完備</strong>しておりますので、マイカーやバイクで快適に通勤していただけます。保土ヶ谷バイパス「下川井インター」より車で1分と、アクセスも良好です。
             </div>
           </details>
 
           <details class="faq-item">
-            <summary class="faq-question">定年後も長く働き続けることはできますか？</summary>
+            <summary class="faq-question">定年後も長く働き続けることは<span class="keep-text">できますか？</span></summary>
             <div class="faq-answer">
               はい、当社は長く働ける環境作りに力を入れています。<br>
               定年の65歳を迎えた後でも、本人の希望と健康状態に問題がなければ、<strong>基本給を下げることなく継続的な勤務が可能</strong>です。現在もシニア世代のスタッフが第一線で元気に活躍しています。
@@ -281,8 +284,8 @@
         </div>
 
         <div class="faq-support fade-up">
-          <p>その他、ご不明な点や気になることがございましたら、お気軽にお問い合わせください。</p>
-          <a href="/contact" class="header-action-btn" style="margin: 0 auto; width: 240px; max-width: 100%; height: 50px; font-size: 1rem; border-color: var(--accent-purple); color: var(--accent-purple); background: rgba(176, 38, 255, 0.05);"> ✉️ お問い合わせフォーム
+          <p>その他、ご不明な点や<wbr>気になることが<wbr>ございましたら、<wbr>お気軽に<wbr>お問い合わせください。</p>
+          <a href="/contact" class="header-action-btn" style="margin: 0 auto; width: 240px; max-width: 100%; min-height: 50px; font-size: 1rem; border-color: var(--accent-purple); color: var(--accent-purple); background: rgba(200, 117, 255, 0.05);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>お問い合わせフォーム
           </a>
         </div>
 
@@ -291,6 +294,6 @@
   </main>
 
   <div id="footer-placeholder"></div>
-  <script src="js/common.js?v=20261026-1"></script>
+  <script src="js/common.js?v=20261209-1"></script>
 </body>
 </html>

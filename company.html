@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/styles.css?v=20261026-1" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-1" />
 
   <style>
     /* --- 1. 代表挨拶セクション --- */
@@ -139,6 +139,17 @@
       font-weight: 700;
       border-bottom: 1px solid var(--accent-green);
     }
+
+    /* --- スマホ表示の点検で直した所（2026/12/9） --- */
+    @media (max-width: 374px) {
+      .overview-table td { font-size: 0.86rem; }
+    }
+    @media (max-width: 768px) {
+      /* 1行で済む項目は左右に並べて、縦を短くします */
+      .overview-table tr:is(:nth-child(-n+3), :nth-child(5), :nth-child(6), :nth-child(7)) { display: flex; align-items: center; }
+      .overview-table tr:is(:nth-child(-n+3), :nth-child(5), :nth-child(6), :nth-child(7)) th { flex: 0 0 118px; width: 118px !important; padding: 14px 0 14px 16px; }
+      .overview-table tr:is(:nth-child(-n+3), :nth-child(5), :nth-child(6), :nth-child(7)) td { flex: 1; width: auto !important; padding: 14px 8px; }
+    }
   </style>
 </head>
 
@@ -159,7 +170,7 @@
             </div>
             <div class="header-contact">
               <a href="tel:045-954-3111" class="header-action-btn">TEL: 045-954-3111</a>
-              <a href="/contact" class="header-action-btn" id="nav-btn-contact">✉️ お問い合わせ</a>
+              <a href="/contact" class="header-action-btn" id="nav-btn-contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>お問い合わせ</a>
             </div>
           </div>
 
@@ -235,7 +246,7 @@
           <tr>
             <th>所在地</th>
             <td>
-              〒241-0806 神奈川県横浜市旭区下川井町2098−1<br>
+              〒241-0806 <span class="keep-text">神奈川県横浜市旭区下川井町2098−1</span><br>
               <a href="https://maps.google.com/?q=有限会社晃和運輸" target="_blank" rel="noopener noreferrer" class="table-map-link">
                 ➔ Googleマップで見る
               </a>
@@ -259,7 +270,7 @@
               一般貨物自動車運送事業<br>
               ・学校給食等の食品ルート配送事業<br>
               ・日用品、生活雑貨の店舗配送事業<br>
-              ・オフィス什器、店舗什器の搬入・引越事業
+              ・オフィス什器、店舗什器の<span class="keep-text">搬入・引越事業</span>
               <div style="margin-top: 16px;">
                 <a href="/logistics" style="color: var(--accent-green); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; border-bottom: 1px solid var(--accent-green); padding-bottom: 2px; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
                   事業内容・保有車両を詳しく見る
@@ -326,7 +337,7 @@
           <div class="ceo-message-content">
             
             <h3 class="ceo-message-title">
-              「当たり前」の日常を、確かな力で繋いでいく。
+              「当たり前」の日常を、<span class="keep-text">確かな力で繋いでいく。</span>
             </h3>
             
             <p class="ceo-message-text">
@@ -356,6 +367,6 @@
   </main>
 
   <div id="footer-placeholder"></div>
-  <script src="js/common.js?v=20261026-1"></script>
+  <script src="js/common.js?v=20261209-1"></script>
 </body>
 </html>

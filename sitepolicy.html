@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, follow" />
   <meta name="description" content="有限会社晃和運輸（横浜市旭区）のプライバシーポリシーです。個人情報の収集・利用目的、第三者提供、管理体制についてご案内しています。" />
   <link rel="canonical" href="https://kowa-yokohama.com/sitepolicy" />
-  <link rel="stylesheet" href="css/styles.css?v=20261026-1" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-1" />
 
   <style>
     /* --- ポリシーコンテンツ --- */
@@ -90,6 +90,12 @@
       font-weight: 700;
       border-bottom: 1px solid var(--accent-cyan);
     }
+
+    /* --- スマホ表示の点検で直した所（2026/12/9） --- */
+    @media (max-width: 768px) {
+      /* 「PRIVACY POLICY」を1行に収めます */
+      .subpage-title { font-size: min(2.2rem, 7.6vw); letter-spacing: 0.06em; }
+    }
   </style>
 </head>
 <body>
@@ -110,7 +116,7 @@
             </div>
             <div class="header-contact">
               <a href="tel:045-954-3111" class="header-action-btn">TEL: 045-954-3111</a>
-              <a href="/contact" class="header-action-btn" id="nav-btn-contact">✉️ お問い合わせ</a>
+              <a href="/contact" class="header-action-btn" id="nav-btn-contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>お問い合わせ</a>
             </div>
           </div>
 
@@ -177,7 +183,7 @@
           </div>
 
           <div class="policy-item">
-            <h3>個人情報の収集・利用</h3>
+            <h3>個人情報の<span class="keep-text">収集・利用</span></h3>
             <p>当社は、以下の目的のため、その範囲内においてのみ、個人情報を収集・利用いたします。<br>当社による個人情報の収集・利用は、お客様の自発的な提供によるものであり、お客様が個人情報を提供された場合は、当社が本方針に則って個人情報を利用することをお客様が許諾したものとします。</p>
             <ul class="policy-list">
               <li>業務遂行上で必要となる当社からの問い合わせ、確認、およびサービス向上のための意見収集</li>
@@ -186,7 +192,7 @@
           </div>
 
           <div class="policy-item">
-            <h3>個人情報の第三者提供</h3>
+            <h3>個人情報の<span class="keep-text">第三者提供</span></h3>
             <p>当社は、法令に基づく場合等正当な理由によらない限り、事前に本人の同意を得ることなく、個人情報を第三者に開示・提供することはありません。</p>
           </div>
 
@@ -201,12 +207,12 @@
           </div>
 
           <div class="policy-item">
-            <h3>情報内容の照会、修正または削除</h3>
+            <h3>情報内容の照会、<span class="keep-text">修正または削除</span></h3>
             <p>当社は、お客様が当社にご提供いただいた個人情報の照会、修正または削除を希望される場合は、ご本人であることを確認させていただいたうえで、合理的な範囲ですみやかに対応させていただきます。</p>
           </div>
 
           <div class="policy-item">
-            <h3>セキュリティーについて</h3>
+            <h3>セキュリティー<span class="keep-text">について</span></h3>
             <p>当社では、SSL（Secure Sockets Layer）暗号化技術を用いて、お客様の情報が送信される際の通信を暗号化しております。</p>
           </div>
 
@@ -216,6 +222,6 @@
   </main>
 
   <div id="footer-placeholder"></div>
-  <script src="js/common.js?v=20261026-1"></script>
+  <script src="js/common.js?v=20261209-1"></script>
 </body>
 </html>

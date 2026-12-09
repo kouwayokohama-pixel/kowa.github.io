@@ -8,7 +8,7 @@
 :root {
   --bg-color: #050505;
   --surface-color: #111111;
-  --primary-blue: #1e22ff;
+  --primary-blue: #4f8dff; /* 社名の光と同じ系統の青。前の #1e22ff は黒地に沈んで読みにくかった */
   --accent-cyan: #00e5ff;
   --accent-green: #00ff88;
   --accent-red: #ff2a5f;
@@ -304,7 +304,7 @@ body {
 .site-nav a.nav-services:hover { color: var(--accent-red);    text-shadow: 0 0 12px rgba(255, 42, 95, 0.5); }
 .site-nav a.nav-company:hover  { color: var(--accent-green);  text-shadow: 0 0 12px rgba(0, 255, 136, 0.5); }
 .site-nav a.nav-recruit:hover  { color: var(--accent-orange); text-shadow: 0 0 12px rgba(255, 157, 0, 0.5); }
-.site-nav a.nav-faq:hover      { color: #b026ff;              text-shadow: 0 0 12px rgba(176, 38, 255, 0.5); } /* ★ シアンから紫に変更 */
+.site-nav a.nav-faq:hover      { color: #c875ff;              text-shadow: 0 0 12px rgba(200, 117, 255, 0.5); } /* ★ シアンから紫に変更 */
 .site-nav a.nav-access:hover { 
   color: var(--primary-blue); 
   text-shadow: 0 0 12px rgba(0, 128, 255, 0.5); /* ← 影も黄色（ゴールド）のRGBに変更しました！ */ 
@@ -889,7 +889,7 @@ body {
   .nav-services .nav-ja { color: var(--accent-red); }
   .nav-company .nav-ja  { color: var(--accent-green); }
   .nav-recruit .nav-ja  { color: var(--accent-orange); }
-  .nav-faq .nav-ja      { color: #b026ff; } 
+  .nav-faq .nav-ja      { color: #c875ff; } 
   .nav-access .nav-ja   { color: var(--primary-blue); }
    
   .subpage-hero { padding: 120px 0 40px; }
@@ -1028,4 +1028,73 @@ body {
   .site-header, .site-header.scrolled { padding: 8px 0; }
   /* メニューの中身が入りきらない時だけ、メニューの中をスクロールできるようにします（ページ本体は止めたまま） */
   .header-right { overflow-y: auto; justify-content: flex-start; gap: 16px; padding-top: 64px; }
+}
+
+/* ==========================================================================
+   スマホ・タブレットの折り返しと横向きの調整（2026/12/9）。PC（1001px以上）には効きません
+   ========================================================================== */
+@media (max-width: 1000px) {
+  /* 「ッ」「ー」などが行の頭に来ないように */
+  body { line-break: strict; }
+  /* 見出しや短い文は、言葉の切れ目で折り返し、最後の1〜2文字だけ次の行に落ちないようにします */
+  h1, h2, h3, h4, summary { word-break: auto-phrase; text-wrap: balance; overflow-wrap: break-word; }
+  /* 本文：最後の「す。」だけが次の行に落ちないようにします（対応していないブラウザでは今までどおり） */
+  p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overview-data, .message-text { text-wrap: pretty; }
+}
+@media (max-width: 768px) {
+  /* 長い英語の見出し（REQUIREMENTS など）が幅320pxで枠から出ないように */
+  .section-title { font-size: min(1.8rem, 8.2vw); }
+  /* フッター：採用の枠・社名・下の線の左右の端を揃えます */
+  .footer-top { padding: 0; }
+  .footer-right-area { width: 100%; }
+  /* 三本線のボタン：見た目は変えず、押せる範囲だけ広げます */
+  .menu-toggle::after { content: ""; position: absolute; inset: -12px -8px; }
+}
+@media (min-width: 769px) and (max-width: 1000px) and (max-height: 500px) {
+  /* スマホ横向き：上の帯が画面の3割をふさぐので薄くします */
+  .site-header, .site-header.scrolled { padding: 6px 0; }
+  .header-right { gap: 4px; }
+  .hbadge, .header-action-btn { height: 32px; }
+}
+@media (max-width: 319px) {
+  /* 画面を拡大して幅がとても狭い時、メニューの一番下の「フォームへ進む」まで送れるようにします */
+  .header-right { overflow-y: auto; justify-content: flex-start; gap: 16px; }
+}
+
+/* 文字に添える線のアイコン（絵文字の代わり。大きさと色は横の文字に合わせます） */
+.ico {
+  width: 1.2em; height: 1.2em; flex-shrink: 0;
+  margin-right: 0.45em; vertical-align: -0.22em;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* スマホ右下の縦長ボタン（PCには出しません） */
+.side-cta { display: none; }
+@media (max-width: 768px) {
+  .side-cta {
+    --c: var(--accent-orange);
+    display: block;
+    position: fixed;
+    right: 0;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    z-index: 900; /* 上の帯・メニュー（1000〜）より下 */
+    writing-mode: vertical-rl;
+    padding: 18px 11px;
+    border: 1px solid var(--c);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    background: rgba(8, 10, 12, 0.94);
+    box-shadow: 0 0 14px rgba(0, 0, 0, 0.6);
+    color: var(--c);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    transition: transform 0.3s ease, visibility 0.3s;
+  }
+  .side-cta.gold { --c: #ffd700; }
+  .side-cta.red { --c: var(--accent-red); }
+  .side-cta.is-hidden,
+  body:has(.header-right.is-active) .side-cta { transform: translateX(110%); visibility: hidden; } /* メニューを開いている間も引っ込めます */
 }

@@ -109,7 +109,7 @@ document.addEventListener("DOMContentLoaded", function() {
           </div>
           <div class="header-contact">
             <a href="tel:045-954-3111" class="header-action-btn">TEL: 045-954-3111</a>
-            <a href="/contact" class="header-action-btn" id="nav-btn-contact">✉️ お問い合わせ</a>
+            <a href="/contact" class="header-action-btn" id="nav-btn-contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>お問い合わせ</a>
           </div>
         </div>
         
@@ -235,7 +235,7 @@ document.addEventListener("DOMContentLoaded", function() {
     if (el) el.style.color = "var(--accent-orange)";
   } else if (currentPage === "faq") {
     const el = document.getElementById("menu-faq");
-    if (el) el.style.color = "#b026ff";
+    if (el) el.style.color = "#c875ff";
   } else if (currentPage === "access") { 
     const el = document.getElementById("menu-access");
     if (el) el.style.color = "var(--primary-blue)";
@@ -346,6 +346,17 @@ document.addEventListener("DOMContentLoaded", function() {
       marquee.style.animationPlayState = entries[0].isIntersecting ? 'running' : 'paused';
     });
     marqueeObserver.observe(marquee);
+  }
+
+  // スマホ右下の縦長ボタン（応募する・相談する）：目的の場所まで来たら消し、上に戻ったらまた出します
+  const sideCta = document.querySelector('.side-cta');
+  const sideCtaEnd = sideCta && document.querySelector(sideCta.dataset.hideAt);
+  if (sideCtaEnd) {
+    // 判定の範囲を上へ大きく広げ、「目的の場所が画面の下端より上に来たか」だけで決めます
+    // （一番下から一気に上へ戻っても、ちゃんと出し直せます）
+    new IntersectionObserver((entries) => {
+      sideCta.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: '100000px 0px 0px 0px' }).observe(sideCtaEnd);
   }
 
   // スクロールフェードイン

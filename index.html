@@ -8,7 +8,7 @@
   <meta name="description" content="横浜市旭区を拠点にする運送会社「有限会社晃和運輸」の公式サイトです。2t車による学校給食や日用品のルート配送、引越・什器搬入など、地域に根差した安全・確実な物流サービスを提供しています。現在、2t車ドライバー（正社員）を募集中！" />
   <link rel="canonical" href="https://kowa-yokohama.com/" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261026-1" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-1" />
 
   <style>
     /* --- ヒーロー --- */
@@ -532,7 +532,7 @@
       }
 
       .intro-title {
-        font-size: 1.4rem !important; /* ★ どんなスマホでも絶対に2行で収まるベストなサイズ */
+        font-size: min(1.4rem, 6vw) !important; /* 幅320pxでも「機動力」の最後まで1行に収まる大きさ（374px以上は1.4rem） */
         white-space: nowrap !important; /* ★ これで強制的に2行をキープ！ */
         margin-bottom: 24px;
       }
@@ -550,11 +550,11 @@
       .contact-card { padding: 24px 8px; }
       .contact-icon svg { width: 28px; height: 28px; }
       .contact-card h3 { font-size: 1.3rem; margin-bottom: 4px; }
-      .contact-card p { font-size: 0.95rem; margin-bottom: 16px; }
+      .contact-card p { font-size: min(0.95rem, 4.2vw); margin-bottom: 16px; }
       .contact-btn { padding: 12px 0; font-size: 0.8rem; width: 100%; letter-spacing: normal; }
       
       .dx-banner-link { margin: 40px 0; }
-      .dx-banner-container { padding: 24px 20px; grid-template-columns: 1fr; gap: 24px; }
+      .dx-banner-container { padding: 24px 20px; grid-template-columns: minmax(0, 1fr); gap: 24px; }
       .dx-banner-shot { order: 2; }
       .dx-banner-shot { display: flex; justify-content: center; align-items: center; }
     .dx-banner-title {
@@ -563,7 +563,7 @@
         align-items: flex-start;
         gap: 6px;
       }
-      .dx-banner-text { font-size: 0.9rem; line-height: 1.6; }
+      .dx-banner-text { font-size: min(0.9rem, 3.6vw); line-height: 1.6; }
       .dx-banner-svg {
         width: 80px;
         height: 80px;
@@ -586,6 +586,89 @@
       font-weight: 700;
       border-bottom: 1px solid var(--accent-cyan);
     }
+
+    /* --- スマホ表示の点検で直した所（2026/12/9） --- */
+    @media (max-width: 768px) {
+      /* 横に送るカード：画面の端まで続けて見せ、途中で切れた印象をなくします */
+      .service-list { width: auto; margin-right: -24px; padding-right: 24px; }
+      /* INNOVATIONの枠：スマホでは前置きを省いて短くします */
+      .dx-long { display: none; }
+      /* 日報アプリの絵も省き、空いた分だけ枠を低くします */
+      .dx-banner-shot .dev-phone { display: none; }
+      .dx-banner-shot .dx-devices { height: 134px; }
+      .dx-banner-container { gap: 18px; padding-bottom: 18px; }
+    }
+    @media (max-width: 359px) {
+      .service-text { padding: 28px 18px; }
+      .dx-banner-shot .dx-devices { zoom: 0.84; }
+    }
+    /* タブレット縦：写真の上下が切れすぎないように */
+    @media (min-width: 481px) and (max-width: 768px) {
+      .info-img { height: auto; aspect-ratio: 3 / 2; }
+      .service-img { height: auto; aspect-ratio: 16 / 10; }
+    }
+    /* スマホ横向き・小さいタブレット横向き */
+    @media (min-width: 769px) and (max-width: 1000px) {
+      .dx-banner-container { grid-template-columns: minmax(0, 1fr) 268px; }
+      .dx-banner-title { flex-wrap: wrap; gap: 4px 12px; }
+      .service-text { padding: 28px 20px; }
+      .service-card h3 { font-size: 1.15rem; }
+    }
+    @media (min-width: 769px) and (max-width: 1000px) and (max-height: 500px) {
+      /* ボタンと下の動く文字の帯が重なっていたのを直します */
+      .hero { height: auto; min-height: 0; padding: 110px 0 170px; }
+    }
+    /* 最初の画面の「現在台数」。台数が変わったら、ここと事業内容ページの「保有車両合計」を一緒に直します */
+    .hero-fleet {
+      display: flex;
+      align-items: baseline;
+      margin: 0 0 28px 2.5rem;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+    /* 「1972年 創業時の基本目標」と同じ字体・大きさ・色に揃えます */
+    .hero-fleet b { font-size: 1.82em; font-weight: 900; letter-spacing: 0.02em; margin-right: 0.45em; color: #00e5ff; text-shadow: 0 0 15px rgba(255, 215, 0, 0.4); }
+    .hero-fleet span { color: var(--text-muted); }
+    @media (min-width: 1000px) {
+      .hero-fleet { grid-area: 2 / 3; margin: 22px 0 0; font-size: clamp(13.5px, 1.3vw, 17.6px); }
+      .hero .btn-main { grid-area: 3 / 3; margin-top: 26px; }
+    }
+    @media (max-width: 768px) {
+      .hero .hero-body { margin-bottom: 22px; }
+      .hero-fleet { justify-content: center; margin: 0 0 26px; font-size: clamp(11.5px, calc((100vw - 48px) / 22.2), 19px); }
+      .hero-fleet b { font-size: 1.3em; margin-right: 0.6em; }
+      .hero-fleet span { font-size: 0.85em; letter-spacing: 0.12em; }
+      .hero .btn-main { margin-bottom: 0; }
+      /* 区切りごとの空きを詰めて、縦を短くします */
+      .business-intro, .services, .info-section, .contact-section { padding: 48px 0; }
+    }
+    /* 採用情報カードの上：写真の代わりに、採用ページの先頭と同じ内容を見せます（変えたら採用ページも揃えること）
+       大きさは隣の会社情報の写真と同じ。中の文字は枠の幅（cqw）に合わせて伸び縮みします */
+    .info-recruit { container-type: inline-size; background: rgba(10, 13, 16, 0.82); color: #fff; font-weight: 900; line-height: 1; white-space: nowrap; }
+    .ir-box { display: grid; grid-template-rows: 1.25fr 1.45fr 0.6fr; height: 100%; }
+    .ir-box > div + div { border-top: 1px solid var(--border-color); }
+    .info-card .ir-box p { margin: 0; color: #fff; font-size: 4.6cqw; line-height: 1; }
+    .ir-box b { font-weight: 900; color: var(--accent-orange); }
+    .ir-top { display: grid; grid-template-columns: 1.26fr 1fr; align-items: center; padding-left: 4.5cqw; }
+    .ir-top p + p { position: relative; padding-left: 5cqw; }
+    .ir-top p + p::before { content: ''; position: absolute; left: 0; top: 10%; bottom: 10%; width: 2px; background: rgba(255, 255, 255, 0.28); transform: skewX(-14deg); }
+    .ir-top span { display: block; margin-bottom: 0.8cqw; font-size: 3.9cqw; }
+    .ir-top b { margin-right: 0.04em; font-size: 12cqw; letter-spacing: -0.05em; }
+    .ir-top small { margin-left: 0.1em; font-size: 3.2cqw; }
+    .ir-stay { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: 1.6cqw 4.5cqw; padding: 0 4.5cqw; }
+    .ir-stay strong { font-size: 5.4cqw; line-height: 1.2; }
+    .info-card .ir-stay p { font-size: 3.4cqw; line-height: 1.35; }
+    .ir-stay p b { font-size: 1.42em; }
+    .ir-people { grid-column: 1 / -1; display: flex; justify-content: space-between; }
+    .ir-people svg { width: 3.8cqw; height: 7.6cqw; fill: rgba(255, 255, 255, 0.18); }
+    .ir-people .on { fill: var(--accent-orange); }
+    .ir-people .mid { fill: rgba(255, 157, 0, 0.55); }
+    .ir-foot { display: grid; grid-template-columns: 1.26fr 1fr; align-items: center; padding-left: 4.5cqw; font-size: 4.2cqw; }
+    .ir-foot span { display: flex; align-items: center; gap: 0.35em; }
+    .ir-foot span + span { padding-left: 5cqw; }
+    .ir-foot svg { height: 1.05em; width: auto; fill: var(--accent-orange); }
+    .ir-foot svg.sun { height: 1.25em; }
+    .ir-foot .rim { fill: #0b0f12; }
   </style>
 </head>
 <body>
@@ -606,7 +689,7 @@
             </div>
             <div class="header-contact">
               <a href="tel:045-954-3111" class="header-action-btn">TEL: 045-954-3111</a>
-              <a href="/contact" class="header-action-btn" id="nav-btn-contact">✉️ お問い合わせ</a>
+              <a href="/contact" class="header-action-btn" id="nav-btn-contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>お問い合わせ</a>
             </div>
           </div>
 
@@ -670,6 +753,7 @@
           </span>
         </span>
       </h1>
+      <p class="hero-fleet"><b>29台</b><span>現在台数</span></p>
       <a href="/logistics" class="btn-main">事業内容を見る</a>
     </div>
     <div class="marquee-container">
@@ -748,8 +832,8 @@
               【INNOVATION】<br class="sp-only"><span class="dx-banner-sub">自社開発アプリ・社内DXを推進中</span>
             </h3>
             <p class="dx-banner-text">
-              検品・納品・GPS・日報・給与まで、<span style="white-space:nowrap;">現場を熟知した</span>自社スタッフが<strong style="color:#ffd700;"><span style="white-space:nowrap;">企画から開発・</span><span style="white-space:nowrap;">運用まで手掛けています</span></strong>。<br>
-              御社の現場に合わせた<strong style="color:#ffd700;">オーダーメイドでのご提供</strong>もいたします。<br>
+              <span class="dx-long">検品・納品・GPS・日報・給与まで、<span style="white-space:nowrap;">現場を熟知した</span>自社スタッフが</span><strong style="color:#ffd700;"><span style="white-space:nowrap;">企画から開発・</span><span style="white-space:nowrap;">運用まで手掛けています</span></strong>。<br>
+              <span class="dx-long">御社の現場に合わせた</span><strong style="color:#ffd700;">オーダーメイドでのご提供</strong>もいたします。<br>
               <span class="dx-banner-more">
                 自社開発システムの詳細を見る ➔
               </span>
@@ -839,7 +923,31 @@
         </div>
         
         <div class="info-card" id="採用情報">
-          <div class="info-img"><img src="images/IND5.jpg" alt="採用情報イメージ"></div>
+          <div class="info-img info-recruit">
+            <div class="ir-box">
+              <div class="ir-top">
+                <p><span>年収</span><b>400</b>万円<small>以上</small></p>
+                <p><span>夏休みは一律</span><b>30</b>日間</p>
+              </div>
+              <div class="ir-stay">
+                <strong>定着率<br>抜群！</strong>
+                <p><b>約70%</b>が<b>10年以上</b>勤務<br><b>約50%</b>が<b>20年以上</b>勤務</p>
+                <div class="ir-people" aria-hidden="true">
+              <svg class="on" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg class="on" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg class="on" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg class="on" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg class="on" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg class="mid" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg class="mid" viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+              <svg viewBox="0 0 20 40"><circle cx="10" cy="5.5" r="5"/><path d="M4 12h12a4 4 0 0 1 4 4v10h-4v14h-5V28H9v12H4V26H0V16a4 4 0 0 1 4-4z"/></svg>
+                </div>
+              </div>
+              <div class="ir-foot"><span><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M1 3h28v21H1zM31 9h8.5L47 17v7H31zM34 12v5h8.6L38.2 12z" fill-rule="evenodd"/><circle cx="11" cy="26" r="6" class="rim"/><circle cx="11" cy="26" r="4"/><circle cx="37" cy="26" r="6" class="rim"/><circle cx="37" cy="26" r="4"/></svg>長距離なし</span><span><svg class="sun" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(0 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(45 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(90 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(135 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(180 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(225 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(270 24 24)"/><rect x="22" y="1" width="4" height="8" rx="1.5" transform="rotate(315 24 24)"/></svg>日勤のみ</span></div>
+            </div>
+          </div>
           <div class="info-text">
             <h3>採用情報</h3>
             <p>現在、2t車ドライバーを募集中！当社の自慢は「30日間の夏休み」。<br>未経験からでも安心の待遇で、私生活も大切にできる最高のワークライフバランスが整っています。</p>
@@ -887,6 +995,6 @@
   </section>
 
   <div id="footer-placeholder"></div>
-  <script src="js/common.js?v=20261026-1"></script>
+  <script src="js/common.js?v=20261209-1"></script>
 </body>
 </html>
