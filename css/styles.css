@@ -404,6 +404,11 @@ body {
   45%  { left: 130%; }
   100% { left: 130%; }
 }
+@keyframes subShine {
+  0%   { transform: translateX(-150%) skewX(-20deg); }
+  45%  { transform: translateX(325%) skewX(-20deg); }
+  100% { transform: translateX(325%) skewX(-20deg); }
+}
 @keyframes dxPulse {
   0%, 100% { opacity: 1; }
   50%      { opacity: 0.3; }
@@ -1121,6 +1126,11 @@ p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overvie
   .sub-badges .hbadge.is-off { flex-grow: 0.0001; opacity: 0; margin: 0; padding: 0; border-width: 0; pointer-events: none; }
   .sub-badges.is-empty { transform: translateY(100%); opacity: 0; pointer-events: none; }
   .sub-badges.no-anim, .sub-badges.no-anim .hbadge { transition: none; }
+  /* 下の帯のバッジもキラーンと光らせる（transform と opacity だけで動かすのでスクロールは重くならない） */
+  .sub-badges .hbadge::after, .menu-badges .hbadge::after { display: block; left: 0; animation: subShine 4.5s ease-in-out infinite; will-change: transform; }
+  .sub-badges .hbadge-recruit::after, .menu-badges .hbadge-recruit::after { animation-delay: -1.5s; }
+  .sub-badges .hbadge-dot, .menu-badges .hbadge-dot { animation: dxPulse 2.4s ease-in-out infinite; }
+  .sub-badges .hbadge-recruit .hbadge-dot, .menu-badges .hbadge-recruit .hbadge-dot { animation-delay: -1.5s; }
   /* body のクラスは common.js が付けます（:has はスクロール中の再計算が重いので使わない）。
      帯が一時的に消えても余白は変えない（ページ全体の組み直しでカクつくため） */
   body.menu-open .sub-badges { display: none !important; }
@@ -1128,5 +1138,5 @@ p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overvie
   body.has-subbar .side-cta { bottom: calc(66px + env(safe-area-inset-bottom)); }
   /* メニューの中のバッジも、一番下に置きます */
   .header-right .menu-badges { order: 1; }
-  @media (prefers-reduced-motion: reduce) { .sub-badges, .sub-badges .hbadge { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .sub-badges, .sub-badges .hbadge { transition: none; } .sub-badges .hbadge::after, .menu-badges .hbadge::after { display: none; } .sub-badges .hbadge-dot, .menu-badges .hbadge-dot { animation: none; } }
 }
