@@ -439,6 +439,11 @@
     }
     /* スマホで2行に折り返さないよう、画面幅に合わせて自動縮小させます */
     .dx-banner-sub { white-space: nowrap; }
+    .dx-banner-label { white-space: nowrap; flex-shrink: 0; } /* 【INNOVATION】を途中で折らない */
+    .dx-banner-title { flex-wrap: wrap; row-gap: 6px; }
+    .dx-banner-sub { flex-basis: 100%; } /* 見出しは「アイコン＋【INNOVATION】」の下に1行で */
+    @media (max-width: 768px) { .dx-banner-content .dx-banner-title { flex-direction: row; align-items: center; column-gap: 8px; } }
+    .dx-banner-text { text-wrap: wrap; } /* 改行は<wbr>の切れ目どおりに（prettyだと手前で早く折れて行が不揃いになる） */
     @media (max-width: 768px) {
       /* --- 文字サイズの統一（スマホ） --- */
       .service-card h3, .info-card h3 { font-size: 1.3rem; }
@@ -844,10 +849,10 @@
                 <polyline points="22 8.5 12 12"></polyline>
                 <polyline points="2 8.5 12 12"></polyline>
               </svg>
-              【INNOVATION】<br class="sp-only"><span class="dx-banner-sub">自社開発アプリ・社内DXを<wbr>推進中</span>
+              <span class="dx-banner-label">【INNOVATION】</span><span class="dx-banner-sub">自社開発アプリ・社内DXを<wbr>推進中</span>
             </h3>
             <p class="dx-banner-text">
-              <span class="dx-long">検品・納品・GPS・日報・給与まで、<span style="white-space:nowrap;">現場を<wbr>熟知した</span>自社スタッフが</span><strong style="color:#ffd700;"><span style="white-space:nowrap;">企画から<wbr>開発・</span><span style="white-space:nowrap;">運用まで<wbr>手掛けています</span></strong>。<br>
+              <span class="dx-long">検品・納品・GPS・日報・<wbr>給与まで、<wbr>現場を<wbr>熟知した<wbr>自社スタッフが<wbr></span><strong style="color:#ffd700;">企画から<wbr>開発・<wbr>運用まで<wbr>手掛けています</strong>。<br>
               <span class="dx-long">御社の<wbr>現場に<wbr>合わせた</span><strong style="color:#ffd700;">オーダーメイドでの<wbr>ご提供</strong>もいたします。<br>
               <span class="dx-banner-more">
                 自社開発システムの<wbr>詳細を<wbr>見る ➔
