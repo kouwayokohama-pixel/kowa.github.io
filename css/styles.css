@@ -358,12 +358,12 @@ body {
   content: '';
   position: absolute;
   top: 0;
-  left: -60%;
+  left: 0;
   width: 40%;
   height: 100%;
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transform: skewX(-20deg);
-  animation: dxShine 4.5s ease-in-out infinite;
+  transform: translateX(-150%) skewX(-20deg);
+  animation: hbadgeShine 4.5s ease-in-out infinite; /* transform だけで動かす（left を動かすと毎コマ組み直しになり重い） */
   pointer-events: none;
 }
 /* 社内DX＝ゴールド */
@@ -399,12 +399,7 @@ body {
   0%, 100% { box-shadow: 0 0 12px rgba(255, 157, 0, 0.15), inset 0 0 10px rgba(255, 157, 0, 0.05); }
   50%      { box-shadow: 0 0 24px rgba(255, 157, 0, 0.45), inset 0 0 14px rgba(255, 157, 0, 0.10); }
 }
-@keyframes dxShine {
-  0%   { left: -60%; }
-  45%  { left: 130%; }
-  100% { left: 130%; }
-}
-@keyframes subShine {
+@keyframes hbadgeShine {
   0%   { transform: translateX(-150%) skewX(-20deg); }
   45%  { transform: translateX(325%) skewX(-20deg); }
   100% { transform: translateX(325%) skewX(-20deg); }
@@ -1127,8 +1122,9 @@ p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overvie
   .sub-badges.is-empty { transform: translateY(100%); opacity: 0; pointer-events: none; }
   .sub-badges.no-anim, .sub-badges.no-anim .hbadge { transition: none; }
   /* 下の帯のバッジもキラーンと光らせる（transform と opacity だけで動かすのでスクロールは重くならない） */
-  .sub-badges .hbadge::after, .menu-badges .hbadge::after { display: block; left: 0; animation: subShine 4.5s ease-in-out infinite; will-change: transform; }
-  .sub-badges .hbadge-recruit::after, .menu-badges .hbadge-recruit::after { animation-delay: -1.5s; }
+  .sub-badges .hbadge::after, .menu-badges .hbadge::after { display: block; }
+  .sub-badges .hbadge.is-off::after { display: none; } /* 消えている間は止め、戻った時に最初から流す（幅が変わる途中で帯が飛ばないように） */
+  .sub-badges.is-scrolling .hbadge::after { display: none; } /* スクロール中は隠し、止まったら最初から流し直す（Safari対策） */
   .sub-badges .hbadge-dot, .menu-badges .hbadge-dot { animation: dxPulse 2.4s ease-in-out infinite; }
   .sub-badges .hbadge-recruit .hbadge-dot, .menu-badges .hbadge-recruit .hbadge-dot { animation-delay: -1.5s; }
   /* body のクラスは common.js が付けます（:has はスクロール中の再計算が重いので使わない）。

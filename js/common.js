@@ -387,6 +387,14 @@ document.addEventListener("DOMContentLoaded", function() {
     if (path.endsWith('/recruit')) setBadge('recruit', true);
     if (path.endsWith('/dx')) setBadge('dx', true);
     setTimeout(() => subBadges.classList.remove('no-anim'), 600);
+    // iPhoneのSafariでは、スクロール中に光の帯が途中で固まることがあるため、
+    // スクロールしている間は帯を隠し、止まったら最初から流し直します
+    let scrollTimer = 0;
+    window.addEventListener('scroll', () => {
+      if (!scrollTimer) subBadges.classList.add('is-scrolling');
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => { scrollTimer = 0; subBadges.classList.remove('is-scrolling'); }, 250);
+    }, { passive: true });
     [['recruit', document.getElementById('採用情報')], ['dx', document.querySelector('.dx-banner-container')]].forEach(([key, target]) => {
       if (!target) return;
       new IntersectionObserver((entries) => {
