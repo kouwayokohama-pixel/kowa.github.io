@@ -854,6 +854,9 @@
       .dxai-cloud li, .dxai-grp.ext .dxai-cloud li { padding-top: 6px; padding-bottom: 6px; }
     }
     @media (max-width: 1000px) and (prefers-reduced-motion: reduce) { .dxai-out li { animation: none; } }
+      /* 改行は行の端まで使う（言葉の区切りで早く折らない）。1〜2文字だけの行は出ないことを確認済み */
+    .dx-card p.flow { word-break: normal; line-break: strict; }
+    .fm-node small.nw1 { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -1358,7 +1361,7 @@
             </div>
           </div>
         </div>
-        <p class="dx-cards-note fade-up">※ 日報アプリについては<span class="nw">「SYSTEM 1-2」<wbr>を<wbr>ご覧ください。</span></p>
+        <p class="dx-cards-note fade-up">※ 日報アプリについては「SYSTEM 1-2」をご覧ください。</p>
 
         <div class="dx-group fade-up">
           <div class="dx-group-label">③ 取引先企業様へ<span class="nw">ご提供した</span><span class="nw">システム</span></div>
@@ -1379,7 +1382,7 @@
                 </span>
                 <b>工場で<wbr>検品</b>
               </div>
-              <small>QRリーダーで<wbr>読み取り</small>
+              <small class="nw1">QRリーダーで読取</small>
             </div>
             <div class="fm-node">
               <div class="fm-head">
@@ -1392,7 +1395,7 @@
                 </span>
                 <b>配送先で<wbr>納品</b>
               </div>
-              <small><span class="nw">スマートフォンで</span><span class="nw">QRを<wbr>読み<wbr>取り</span></small>
+              <small class="nw1">スマホでQRを読取</small>
             </div>
           </div>
 
@@ -1447,7 +1450,7 @@
             <div class="dx-card-text">
               <div class="dx-card-num">SYSTEM 3-1</div>
               <h4>出荷検品システム</h4>
-              <p>工場での<wbr>検品を<wbr>QR読取で<wbr>自動化。<strong>数え<wbr>間違い・記入漏れが<wbr>構造的に<wbr>起きません。</strong>取引先企業様の<wbr>工場へ<wbr>導入した<wbr>実績があります。</p>
+              <p class="flow">工場での<wbr>検品を<wbr>QR読取で<wbr>自動化。<strong>数え<wbr>間違い・記入漏れが<wbr>構造的に<wbr>起きません。</strong>取引先企業様の<wbr>工場へ<wbr>導入した<wbr><span class="nw">実績があります。</span></p>
             </div>
           </div>
 
@@ -1538,7 +1541,7 @@
             <div class="dx-card-text">
               <div class="dx-card-num">SYSTEM 3-2</div>
               <h4>納品管理<wbr>システム</h4>
-              <p>配送先で<wbr>QRをかざすだけで、<strong>いつ・どこへ・誰が<wbr>納品したかを<wbr>自動で<wbr>記録</strong>。<wbr>全コースの<wbr>進み具合は<wbr>事務所から<wbr>リアルタイムで<wbr>確認でき、<wbr><strong>ドライバーへの<wbr>電話確認も<wbr>伝票の<wbr>転記も<wbr>不要</strong>です。</p>
+              <p class="flow">配送先で<wbr>QRをかざすだけで、<strong>いつ・どこへ・誰が<wbr>納品したかを<wbr>自動で<wbr>記録</strong>。<wbr>全コースの<wbr>進み具合は<wbr>事務所から<wbr>リアルタイムで<wbr>確認でき、<wbr><strong>ドライバーへの<wbr>電話確認も<wbr>伝票の<wbr><span class="nw">転記も不要です</span></strong>。</p>
             </div>
           </div>
         </div>
@@ -1551,9 +1554,7 @@
             <span class="dx-oneoff-label">ORDER MADE</span>
             <b>汎用パッケージではなく、<span class="nw">1社ごとに</span><span class="nw">合わせて開発します。</span></b>
           </div>
-
-          <p class="dx-offer-lead">業務の<wbr>流れも、<wbr>扱う<wbr>荷物も、<wbr>会社ごとに<wbr>違います。<br class="pc-only">だから<wbr>当社は、<wbr><strong>御社の<wbr>現場に<wbr>合わせて<wbr>設計・開発</strong>します。</p>
-          <p class="dx-offer-lead"><strong>まずは<wbr>現状の<wbr>お困りごとを<wbr>お聞かせください。</strong></p>
+          <p class="dx-offer-lead"><strong>まずは、現状の<wbr>課題点を<wbr>教えてください。</strong></p>
 
           <div class="dx-flow">
             <div class="dx-flow-step"><b>STEP 01</b><span>ご相談・<span class="nw">ヒアリング</span></span></div>
