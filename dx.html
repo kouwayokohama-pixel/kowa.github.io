@@ -739,7 +739,9 @@
     /* 2枚並べても、隣のカードの画面と同じ高さ（最低356px）に揃える。縮小はせず幅だけ詰める */
     .dx-card-shot.dual > .mock { --mock-w: 196px; flex: 0 1 196px; min-width: 0; }
     .dx-card-shot.dual > .mock-wide { flex: 1 1 0; max-width: 260px; }
-    @media (max-width: 900px) { .dx-card-shot.dual { flex-direction: column; } .dx-card-shot.dual > .mock, .dx-card-shot.dual > .mock-wide { flex: none; width: 100%; max-width: 280px; min-height: 0; } }
+    @media (min-width: 769px) and (max-width: 900px) { .dx-card-shot.dual { flex-direction: column; } .dx-card-shot.dual > .mock, .dx-card-shot.dual > .mock-wide { flex: none; width: 100%; max-width: 280px; min-height: 0; } }
+    /* スマホは納品アプリの画面だけ（データモニターは出さない）。隣の出荷検品と同じ大きさにする */
+    @media (max-width: 768px) { .dx-card-shot.dual > .mock-wide { display: none; } .dx-card-shot.dual > .mock { --mock-w: 230px; flex: none; } }
       .dxai-core .dxai-mix + .q { margin-top: 8px; }
     .dxai-input { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding: 10px 10px 10px 16px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 99px; color: var(--text-muted); font-size: 0.85rem; }
     .dxai-input svg { width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: #ffd700; fill: none; stroke: #111; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -795,6 +797,47 @@
     @media (max-width: 1180px) { .dx-cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 768px) { .dx-cards.four { grid-template-columns: minmax(0, 1fr); } }
       .section-title .lc { font-style: normal; text-transform: none; }
+  
+    /* --- スマホ：分析例は横にめくるカード、流れ図は縦幅を詰める --- */
+    @media (max-width: 768px) {
+      .dxai-cases { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; gap: 14px; padding-bottom: 22px; }
+      .dxai-case { flex: 0 0 86%; scroll-snap-align: start; }
+      .dxai-cases::-webkit-scrollbar { height: 4px; }
+      .dxai-cases::-webkit-scrollbar-thumb { background: var(--dx-gold); border-radius: var(--radius); }
+
+      .dx-flowchart { padding: 20px 14px 16px; margin-bottom: 36px; }
+      .dx-flowchart .sub { margin-bottom: 14px; }
+      .dx-flowchart h3.fc-short { margin-bottom: 14px; }
+      /* 打刻 → 勤怠 → 給与：1段を1行に */
+      .fm-chain { max-width: none; }
+      .fm-chain .fm-node { flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; text-align: left; }
+      .fm-chain .fm-step { margin: 0; font-size: 0.62rem; letter-spacing: 0.08em; white-space: nowrap; }
+      .fm-chain .fm-head { justify-content: flex-start; margin: 0; gap: 6px; }
+      .fm-chain .fm-head svg { width: 22px; height: 22px; }
+      .fm-chain .fm-head b { font-size: 0.95rem; }
+      .fm-chain .fm-node small { margin-left: auto; font-size: 0.72rem; line-height: 1.4; text-align: right; }
+      .fm-arrow { padding: 4px 0 2px; }
+      .fm-arrow i { height: 14px; }
+      .fm-arrow span { display: none; }
+      .fm-down { padding: 6px 0 2px; }
+      .fm-down i { height: 16px; }
+      .fm-hub { padding: 12px 12px; }
+      .fm-hub b { font-size: 1rem; margin-bottom: 4px; }
+      .fm-hub small { font-size: 0.8rem; line-height: 1.6; }
+      .fm-hub-head { margin-bottom: 6px; }
+      /* 工場で検品／配送先で納品：2つを横に並べる */
+      .fm-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .fm-row .fm-node { padding: 12px 8px; }
+      .fm-row .fm-head { flex-direction: column; gap: 4px; margin-bottom: 4px; }
+      .fm-row .fm-head svg { width: 24px; height: 24px; }
+      .fm-row .fm-node b { font-size: 0.95rem; }
+      .fm-row .fm-node small { font-size: 0.72rem; line-height: 1.5; }
+      .fm-links { display: grid; gap: 10px; padding: 6px 0 2px; }
+      .fm-links .fm-link i { height: 16px; }
+      .fm-links .fm-link span, .fm-link-sp { display: none; }
+    }
+      @media (max-width: 400px) { .fm-chain .fm-node small { display: none; } .fm-chain .fm-head b { font-size: 0.92rem; } }
+      @media (max-width: 768px) { .dx-flowchart h3 { font-size: min(1.15rem, 5.6vw); } .dx-flowchart .sub { font-size: 0.78rem; line-height: 1.6; } }
   </style>
 </head>
 <body>
@@ -957,7 +1000,6 @@
               <p class="dxai-res">重さより<wbr><b>走行距離</b>が<wbr>強く<wbr>関係。<wbr>担当エリアの<wbr>見直しへ。</p>
             </div>
           </div>
-          <p class="dxai-note">※ 晃和運輸の<wbr>実際の<wbr>データを<wbr>分析した<wbr>例です。<wbr>氏名・コース名は<wbr>伏せています。</p>
         </div>
 
         <!-- ===================== システム紹介 ===================== -->
@@ -1308,8 +1350,7 @@
         </div>
 
         <div class="dx-flowchart fade-up">
-          <h3>工場の<wbr>「検品」<wbr>も、<span class="nw">配送先の<wbr>「納品」<wbr>も、</span><span class="nw">事務所で</span><span class="nw">そのまま<wbr>見える</span></h3>
-          <p class="sub">現場で<wbr>読み<wbr>取った<wbr>情報がすぐ<wbr>事務所に<wbr>届くので、<wbr>電話で<wbr>確認する<wbr>必要がありません</p>
+          <h3 class="fc-short">検品・納品情報が<span class="nw">すぐに<wbr>確認できる</span></h3>
 
           <div class="fm-row">
             <div class="fm-node">
@@ -1323,7 +1364,7 @@
                 </span>
                 <b>工場で<wbr>検品</b>
               </div>
-              <small>QRリーダーで<wbr>読み<wbr>取り</small>
+              <small>QRリーダーで<wbr>読み取り</small>
             </div>
             <div class="fm-node">
               <div class="fm-head">
@@ -1496,14 +1537,8 @@
             <b>汎用パッケージではなく、<span class="nw">1社ごとに</span><span class="nw">ゼロからつくります。</span></b>
           </div>
 
-          <p class="dx-offer-lead">
-            <strong><span class="keep-text">業務の<wbr>流れも、</span><span class="keep-text">扱う<wbr>荷物も、</span><span class="keep-text">会社ごとに<wbr>違います。</span></strong><br>
-            <span class="keep-text">だから<wbr>当社は、</span><strong><span class="keep-text">できあいの<wbr>システムを</span><span class="keep-text">当てはめず、</span><span class="keep-text">御社の<wbr>現場に<wbr>合わせて</span></strong><span class="keep-text"><strong>設計・開発</strong>します。</span>
-          </p>
-          <p class="dx-offer-lead">
-            <span class="keep-text">「紙の<wbr>検品表をなくしたい」</span><span class="keep-text">「納品の<wbr>証跡を<wbr>残したい」</span><span class="keep-text">「車両の<wbr>位置を<wbr>把握したい」<wbr>——</span><br>
-            <strong><span class="keep-text">まずは<wbr>現状の</span><span class="keep-text">お困りごとを</span><span class="keep-text">お聞かせください。</span></strong>
-          </p>
+          <p class="dx-offer-lead">業務の<wbr>流れも、<wbr>扱う<wbr>荷物も、<wbr>会社ごとに<wbr>違います。<br class="pc-only">だから<wbr>当社は、<wbr><strong>御社の<wbr>現場に<wbr>合わせて<wbr>設計・開発</strong>します。</p>
+          <p class="dx-offer-lead"><strong>まずは<wbr>現状の<wbr>お困りごとを<wbr>お聞かせください。</strong></p>
 
           <div class="dx-flow">
             <div class="dx-flow-step"><b>STEP 01</b><span>ご相談・<span class="nw">ヒアリング</span></span></div>

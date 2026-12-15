@@ -690,6 +690,10 @@
     .ir-foot span { height: 100%; justify-content: center; }
     .ir-box b, .ir-stay strong { font-weight: 700; }
     .ir-foot span + span { padding-left: 0; }
+      /* スマホ：画面下の「求人募集中・DX」の帯に、動く文字の帯が隠れないよう、最初の画面をその分だけ低くします */
+    @media (max-width: 768px) {
+      body.has-subbar .hero { height: calc(100svh - 47px - env(safe-area-inset-bottom)); min-height: 553px; }
+    }
   </style>
 </head>
 <body>
