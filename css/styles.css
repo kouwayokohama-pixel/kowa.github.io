@@ -1038,8 +1038,11 @@ body {
 /* 本文には言葉の切れ目ごとに <wbr> が入っています。
    keep-all で、その切れ目と句読点の後でだけ折り返します。入りきらない長い語だけは途中で折り返します */
 body { line-break: strict; word-break: keep-all; overflow-wrap: anywhere; }
+/* 本文の <wbr> は _tools ではなく scratchpad の rewbr.js（Intl.Segmenter の単語区切り＋助詞の後）で入れている（12/15）。
+   文の最後の数文字は <span class="nw"> にまとめて、1〜2文字だけの行を防ぐ */
+section p .nw, section li .nw, section td .nw, section dd .nw { display: inline-block; text-indent: 0; }
 h1, h2, h3, h4, summary { text-wrap: balance; }
-p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overview-data, .message-text { text-wrap: pretty; }
+p, li, td, dd, .table-note, .faq-answer, .timeline-content, .time-desc, .overview-data, .message-text { text-wrap: wrap; } /* pretty は行を早めに折るので使わない */
 @media (max-width: 768px) {
   /* 長い英語の見出し（REQUIREMENTS など）が幅320pxで枠から出ないように */
   .section-title { font-size: min(1.8rem, 8.2vw); }
