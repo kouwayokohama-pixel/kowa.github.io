@@ -857,6 +857,11 @@
       /* 改行は行の端まで使う（言葉の区切りで早く折らない）。1〜2文字だけの行は出ないことを確認済み */
     .dx-card p.flow { word-break: normal; line-break: strict; }
     .fm-node small.nw1 { white-space: nowrap; }
+      .dx-disclaimer { word-break: normal; line-break: strict; } /* 注意書きは区切りを気にせず行の端まで流す */
+      .dx-cards-note { white-space: nowrap; font-size: min(0.85rem, 3.5vw); } /* 1行で見せる */
+      /* PCで4枚並びの時だけ、行を決めて端まで埋める（1行11文字） */
+    .dx-card-text p .b4 { display: none; }
+    @media (min-width: 1181px) { .dx-cards.four .dx-card-text p .b4 { display: inline; } }
   </style>
 </head>
 <body>
@@ -878,7 +883,7 @@
             </div>
             <div class="header-contact">
               <a href="tel:045-954-3111" class="header-action-btn">TEL: 045-954-3111</a>
-              <a href="/contact" class="header-action-btn" id="nav-btn-contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>お問い<wbr>合わせ</a>
+              <a href="/contact" class="header-action-btn" id="nav-btn-contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>お問い合わせ</a>
             </div>
           </div>
 
@@ -1062,7 +1067,7 @@
             <div class="dx-card-text">
               <div class="dx-card-num">SYSTEM 1-1</div>
               <h4>GPSトラッカー</h4>
-              <p>社用スマホを<strong>デジタコとして<wbr>使い、<wbr>全車両の<wbr>現在地を<wbr>地図に<wbr>表示</strong>。<wbr>車載機は<wbr>不要です。</p>
+              <p>スマホを<wbr><strong>デジタコ</strong>に。<br class="b4"><wbr><strong>全車両の<wbr>位置を<wbr>地図で<br class="b4">確認</strong>。<wbr>車載機は<wbr>不要。</p>
             </div>
           </div>
 
@@ -1084,7 +1089,7 @@
                     <div class="mock-btn" style="background:#e6437c;">お知らせ<wbr>一覧</div>
                     <div class="mock-btn" style="background:#f5a300;">履歴を<wbr>表示</div>
                     <div class="mock-btn" style="background:#e2650c;">稼働状況の<wbr>確認</div>
-                    <div class="mock-btn" style="background:#0d8b8b; margin-bottom:0;">▣ NFCタグ読み<wbr>込み</div>
+                    <div class="mock-btn" style="background:#0d8b8b; margin-bottom:0;">▣ NFCタグ読み込み</div>
                   </div>
                 </div>
               </div>
@@ -1092,7 +1097,7 @@
             <div class="dx-card-text">
               <div class="dx-card-num">SYSTEM 1-2</div>
               <h4>日報アプリ</h4>
-              <p>業務日報を<strong>スマホから<wbr>数タップで<wbr>報告</strong>。<wbr>NFCで<wbr>車番・距離も<wbr>自動入力。</p>
+              <p>日報を<wbr><strong>数タップで<br class="b4">報告</strong>。<wbr>NFCで<wbr>車番・<br class="b4">距離も<wbr>自動で<wbr>入力。</p>
             </div>
           </div>
 
@@ -1140,7 +1145,7 @@
             <div class="dx-card-text">
               <div class="dx-card-num">SYSTEM 1-3</div>
               <h4>車両整備台帳アプリ</h4>
-              <p>距離・点検・整備履歴を<wbr>一元管理。<strong>オイル交換や<wbr>点検の<wbr>時期を<wbr>自動通知</strong>。</p>
+              <p>点検・整備の<wbr>記録を<br class="b4"><wbr>一元管理し、<wbr>時期が<br class="b4"><wbr>近づくと<wbr><strong>自動で<wbr>通知</strong>。</p>
             </div>
           </div>
 
@@ -1171,7 +1176,7 @@
             <div class="dx-card-text">
               <div class="dx-card-num">SYSTEM 1-4</div>
               <h4>業務用無線アプリ</h4>
-              <p>携帯回線で<strong>距離を<wbr>問わず<wbr>通話でき、<wbr>無線機も<wbr>免許も<wbr>不要</strong>。</p>
+              <p>携帯回線を<wbr>使うので<br class="b4"><wbr><strong>距離を<wbr>問わず<wbr>通話可</strong>。<br class="b4"><wbr>無線機も<wbr>免許も<wbr>不要。</p>
             </div>
           </div>
         </div>
@@ -1281,7 +1286,7 @@
             <div class="dx-card-text">
               <div class="dx-card-num">SYSTEM 2-1</div>
               <h4>配車システム</h4>
-              <p>出勤予定と<wbr>コースから、<wbr><strong>誰が<wbr>どの車で<wbr>走るかを<wbr>自動で<wbr>決めます</strong>。<wbr>条件は<wbr><span class="nw">随時変更可能です。</span></p>
+              <p>出勤予定と<wbr>コースから、<wbr><strong>誰が<wbr>どの車で<wbr>走るかを<wbr>自動で<wbr>決めます</strong>。<wbr>条件は<wbr>随時<wbr>変更可能です。</p>
             </div>
           </div>
 
@@ -1337,7 +1342,7 @@
                     <span style="color:#bbdefb;">月データ</span><span class="on">給与一覧</span><span style="color:#bbdefb;">賃金表</span>
                   </div>
                   <div class="mock-body">
-                    <div class="mock-foot" style="background:#e8f5e9; color:#2e7d32; margin:0 0 8px;">✓ 点呼記録簿の<wbr>月データを<wbr>読み<wbr>込みました</div>
+                    <div class="mock-foot" style="background:#e8f5e9; color:#2e7d32; margin:0 0 8px;">✓ 点呼記録簿の<wbr>月データを<wbr>読み込みました</div>
                     <table class="mock-table mock-pay">
                       <thead>
                         <tr style="background:#e8eef5; color:#0d47a1;"><th>氏名</th><th>基本給</th><th>残業手当</th><th>社会保険</th><th>所得税</th><th>差引支給</th></tr>
@@ -1357,11 +1362,11 @@
             <div class="dx-card-text">
               <div class="dx-card-num">SYSTEM 2-3</div>
               <h4>給与管理システム</h4>
-              <p>確定した<wbr>勤怠データを<wbr>読み<wbr>込み、<strong>残業代・社保・税金まで<wbr>自動で<wbr>計算</strong>。<wbr>会社ごとの<wbr>独自項目の<wbr>追加も<wbr>可能。<strong><span class="nw">PDFを<wbr>始め、</span><span class="nw">様々な<wbr>形式に</span></strong><span class="nw"><strong>出力</strong>できます。</span></p>
+              <p>確定した<wbr>勤怠データを<wbr>読み込み、<strong>残業代・社保・税金まで<wbr>自動で<wbr>計算</strong>。<wbr>会社ごとの<wbr>独自項目の<wbr>追加も<wbr>可能。<strong><span class="nw">PDFを<wbr>始め、</span><span class="nw">様々な<wbr>形式に</span></strong><span class="nw"><strong>出力</strong>できます。</span></p>
             </div>
           </div>
         </div>
-        <p class="dx-cards-note fade-up">※ 日報アプリについては「SYSTEM 1-2」をご覧ください。</p>
+        <p class="dx-cards-note fade-up">※ 日報アプリは「SYSTEM 1-2」をご覧ください。</p>
 
         <div class="dx-group fade-up">
           <div class="dx-group-label">③ 取引先企業様へ<span class="nw">ご提供した</span><span class="nw">システム</span></div>
@@ -1450,7 +1455,7 @@
             <div class="dx-card-text">
               <div class="dx-card-num">SYSTEM 3-1</div>
               <h4>出荷検品システム</h4>
-              <p class="flow">工場での<wbr>検品を<wbr>QR読取で<wbr>自動化。<strong>数え<wbr>間違い・記入漏れが<wbr>構造的に<wbr>起きません。</strong>取引先企業様の<wbr>工場へ<wbr>導入した<wbr><span class="nw">実績があります。</span></p>
+              <p>工場での<wbr>検品を<wbr>QR読取で<wbr>自動化。<strong>数え間違い・記入漏れが<wbr>構造的に<wbr>起きません。</strong>取引先企業様の<wbr>工場へ<wbr>導入した<wbr><span class="nw">実績があります。</span></p>
             </div>
           </div>
 
@@ -1490,7 +1495,7 @@
                       </svg>
                     </span></div>
                   <div class="mock-body" style="background:#f7f8fc;">
-                    <b style="font-size:10.5px;">読み<wbr>取った<wbr>シリアル</b>
+                    <b style="font-size:10.5px;">読み取った<wbr>シリアル</b>
                     <div class="mock-muted" style="margin-bottom:6px;">タップで<wbr>取り<wbr>消し</div>
                     <div class="mock-row"><div><b style="font-size:11px;">0174</b><div style="color:#0f8f45; font-size:8.5px;">確定済み</div></div><span style="color:#d23b3b; font-weight:900;">✕</span></div>
                     <div class="mock-row"><div><b style="font-size:11px;">0175</b><div style="color:#0f8f45; font-size:8.5px;">確定済み</div></div><span style="color:#d23b3b; font-weight:900;">✕</span></div>
@@ -1541,7 +1546,7 @@
             <div class="dx-card-text">
               <div class="dx-card-num">SYSTEM 3-2</div>
               <h4>納品管理<wbr>システム</h4>
-              <p class="flow">配送先で<wbr>QRをかざすだけで、<strong>いつ・どこへ・誰が<wbr>納品したかを<wbr>自動で<wbr>記録</strong>。<wbr>全コースの<wbr>進み具合は<wbr>事務所から<wbr>リアルタイムで<wbr>確認でき、<wbr><strong>ドライバーへの<wbr>電話確認も<wbr>伝票の<wbr><span class="nw">転記も不要です</span></strong>。</p>
+              <p>配送先で<wbr>QRをかざすだけで、<strong><span class="nw">いつ・どこへ・誰が</span><wbr>納品したかを<wbr>自動で<wbr>記録</strong>。<wbr>全コースの<wbr>進み具合は<wbr>事務所から<wbr>リアルタイムで<wbr>確認でき、<wbr><strong>ドライバーへの<wbr>電話確認も<wbr>伝票の<wbr><span class="nw">転記も不要です</span></strong>。</p>
             </div>
           </div>
         </div>
@@ -1554,7 +1559,6 @@
             <span class="dx-oneoff-label">ORDER MADE</span>
             <b>汎用パッケージではなく、<span class="nw">1社ごとに</span><span class="nw">合わせて開発します。</span></b>
           </div>
-          <p class="dx-offer-lead"><strong>まずは、現状の<wbr>課題点を<wbr>教えてください。</strong></p>
 
           <div class="dx-flow">
             <div class="dx-flow-step"><b>STEP 01</b><span>ご相談・<span class="nw">ヒアリング</span></span></div>
@@ -1575,8 +1579,7 @@
         </div>
 
         <div class="dx-disclaimer fade-up">
-          ※ 掲載している<wbr>画面イメージは、<wbr>実際の<wbr>アプリの<wbr>構成をもとに<wbr>作成した<strong style="color: var(--text-main);">サンプル表示</strong>です。
-          氏名・取引先名・納品先名・数量・金額はすべて<wbr>架空のもので、<wbr>実在の<wbr>個人・団体の<wbr>情報は<wbr>含まれておりません。
+          ※ 掲載している画面イメージは、実際のアプリの構成をもとに作成した<strong style="color: var(--text-main);">サンプル表示</strong>です。氏名・取引先名・納品先名・数量・金額はすべて架空のもので、実在の個人・団体の情報は含まれておりません。
         </div>
 
       </div>
