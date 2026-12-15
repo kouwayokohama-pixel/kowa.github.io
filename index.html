@@ -218,7 +218,7 @@
         backdrop-filter: none; -webkit-backdrop-filter: none;
         background: rgba(18, 22, 28, 0.6);
       }
-      .intro-text-box { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(12, 14, 18, 0.8); }
+      .intro-text-box { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(12, 14, 18, 0.52); } /* 背景の光沢が透けて見える濃さ */
     }
     
     .business-intro-wrapper {
@@ -526,7 +526,7 @@
         width: 100%; 
         margin-top: 0; 
         padding: 40px 16px; /* ★ 左右の余白を減らして、文字が横に広がるスペースを確保！ */
-        background: rgba(15, 15, 15, 0.92); /* ★ ぼかしをなくす代わりに背景を少し濃くして高級感を維持 */
+        background: rgba(15, 15, 15, 0.55); /* 背景の光沢が透けて見える濃さ（ぼかしは重いので使わない） */
         
         /* ★ スクロール激重の原因（スマホでのすりガラス）をオフにしてサクサクに！ */
         backdrop-filter: none;
@@ -694,6 +694,20 @@
     @media (max-width: 768px) {
       body.has-subbar .hero { height: calc(100svh - 47px - env(safe-area-inset-bottom)); min-height: 553px; }
     }
+      /* 「安全で確実な物流」に、光がスッと横切るキラーン演出（文字の中だけ光る・約6秒に1回） */
+    .hero-catch {
+      background-image: linear-gradient(105deg, transparent 38%, rgba(0, 229, 255, 0.55) 44%, #e8fdff 50%, rgba(0, 229, 255, 0.55) 56%, transparent 62%), linear-gradient(to right, #ffffff, #8892b0);
+      background-size: 300% 100%, 100% 100%;
+      background-repeat: no-repeat;
+      background-position: 100% 0, 0 0;
+      animation: catchShine 6s ease-in-out 1.2s infinite;
+    }
+    @keyframes catchShine {
+      0%   { background-position: 100% 0, 0 0; }
+      28%  { background-position: 0% 0, 0 0; }
+      100% { background-position: 0% 0, 0 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-catch { animation: none; } }
   </style>
 </head>
 <body>
