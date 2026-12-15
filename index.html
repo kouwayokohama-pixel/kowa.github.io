@@ -694,17 +694,17 @@
     @media (max-width: 768px) {
       body.has-subbar .hero { height: calc(100svh - 47px - env(safe-area-inset-bottom)); min-height: 553px; }
     }
-      /* 「安全で確実な物流」に、光がスッと横切るキラーン演出（文字の中だけ光る・約3.5秒に1回） */
+      /* 「安全で確実な物流」に、光がスッと横切るキラーン演出（文字の中だけ光る・約4.5秒に1回・約2.9秒かけてゆっくり流れる） */
     .hero-catch {
       background-image: linear-gradient(105deg, transparent 38%, rgba(0, 229, 255, 0.55) 44%, #e8fdff 50%, rgba(0, 229, 255, 0.55) 56%, transparent 62%), linear-gradient(to right, #ffffff, #8892b0);
       background-size: 300% 100%, 100% 100%;
       background-repeat: no-repeat;
       background-position: 100% 0, 0 0;
-      animation: catchShine 3.5s ease-in-out 1.2s infinite;
+      animation: catchShine 4.5s ease-in-out 1.2s infinite;
     }
     @keyframes catchShine {
       0%   { background-position: 100% 0, 0 0; }
-      46%  { background-position: 0% 0, 0 0; }
+      64%  { background-position: 0% 0, 0 0; }
       100% { background-position: 0% 0, 0 0; }
     }
     @media (prefers-reduced-motion: reduce) { .hero-catch { animation: none; } }
