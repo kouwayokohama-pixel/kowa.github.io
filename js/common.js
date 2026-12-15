@@ -113,8 +113,8 @@ document.addEventListener("DOMContentLoaded", function() {
           </div>
         </div>
         
+        <!-- メニューには「採用情報」があるので、求人募集中のバッジは置かない（DXはメニューに無いので残す） -->
         <div class="menu-badges sp-only">
-          <a href="/recruit" class="hbadge hbadge-recruit"><span class="hbadge-dot"></span>求人募集中</a>
           <a href="/dx" class="hbadge hbadge-dx"><span class="hbadge-dot"></span>社内DXを推進中</a>
         </div>
 

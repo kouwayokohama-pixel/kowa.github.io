@@ -757,8 +757,8 @@ body {
   /* ★スマホ：バッジは常時ヘッダーに出さず、メニュー内の上部に置きます
      （左＝求人募集中／右＝社内DXを推進中） */
   .menu-badges {
-    display: grid !important;             /* ← 左右2つを同じ幅に揃えます */
-    grid-template-columns: repeat(2, 1fr);
+    display: grid !important;
+    grid-template-columns: 1fr;            /* 社内DXのバッジ1つだけ（求人はメニューの「採用情報」から） */
     width: 100%;
     padding: 0 20px;
     align-items: center;

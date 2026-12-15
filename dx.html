@@ -6,7 +6,7 @@
   <title>DX・自社開発システム｜横浜市旭区の運送会社｜有限会社晃和運輸</title>
   <meta name="description" content="有限会社晃和運輸（横浜市旭区）の自社開発アプリ・DX推進のご紹介。工場での検品自動化から納品管理、GPSリアルタイム運行管理、日報、勤怠・給与計算、車両整備まで9領域を自社で企画・開発・運用しています。汎用パッケージではなく、御社の現場に合わせたオーダーメイドでのご提供・共同開発を承ります。" />
   <link rel="canonical" href="https://kowa-yokohama.com/dx" />
-  <link rel="stylesheet" href="css/styles.css?v=20261211-2" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-1" />
 
   <style>
     /* ==========================================================================
@@ -838,6 +838,22 @@
     }
       @media (max-width: 400px) { .fm-chain .fm-node small { display: none; } .fm-chain .fm-head b { font-size: 0.92rem; } }
       @media (max-width: 768px) { .dx-flowchart h3 { font-size: min(1.15rem, 5.6vw); } .dx-flowchart .sub { font-size: 0.78rem; line-height: 1.6; } }
+  
+    /* --- スマホ：右の3つ（ムダが見える等）も入力データと同じ雲の形に。入力データの雲は縦を詰める --- */
+    @media (max-width: 1000px) {
+      .dxai-out { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 22px 6px 20px; border-radius: 48px; background: radial-gradient(ellipse closest-side, rgba(255, 215, 0, 0.22), rgba(255, 215, 0, 0.07) 60%, transparent); }
+      .dxai-out li { display: inline-flex; align-items: center; gap: 8px; min-height: 0; padding: 8px 16px 8px 8px; border-radius: 99px; border-color: rgba(255, 215, 0, 0.55); background: rgba(24, 20, 6, 0.88); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 16px rgba(255, 215, 0, 0.15); animation: dxaiFloat 5s ease-in-out infinite; }
+      .dxai-out li:nth-child(2) { animation-delay: -1.7s; }
+      .dxai-out li:nth-child(3) { animation-delay: -3.4s; }
+      .dxai-out li svg { width: 28px; height: 28px; padding: 6px; }
+      .dxai-out li b { font-size: 0.92rem; white-space: nowrap; }
+      .dxai-out li small { display: none; }
+      .dxai-grp, .dxai-grp.ext { padding: 12px 4px 10px; }
+      .dxai-grp-label { margin-bottom: 8px; }
+      .dxai-grp ul.dxai-cloud { gap: 8px; }
+      .dxai-cloud li, .dxai-grp.ext .dxai-cloud li { padding-top: 6px; padding-bottom: 6px; }
+    }
+    @media (max-width: 1000px) and (prefers-reduced-motion: reduce) { .dxai-out li { animation: none; } }
   </style>
 </head>
 <body>
@@ -948,7 +964,7 @@
         <!-- ===================== データ × AI（資料「テレコム向けシステム紹介」より。取引先のデータは載せない） ===================== -->
         <div class="dxai fade-up">
           <h2 class="section-title title-gold">Data × AI<span>9つの<wbr>システム記録<wbr>＋<i class="lc">α</i>を、<wbr>AIで<wbr>分析</span></h2>
-          <p class="dx-sec-lead">日報・GPS・整備・勤怠の<wbr>記録を<wbr>組み合わせ、<span class="nw"><strong>AIで横断的に分析</strong>。</span><br class="pc-only">高速代や<wbr>残業の<wbr>見直しに<wbr>役立てています。</p>
+          <p class="dx-sec-lead">日報・GPS・整備・勤怠の<wbr>記録を<wbr>組み合わせ、<strong>AIで<wbr>横断的に<wbr>分析</strong>。<br class="pc-only">高速代や<wbr>残業の<wbr>見直しに<wbr>役立てています。</p>
 
           <div class="dxai-hub">
             <div class="dxai-src"><div class="dxai-grp app"><span class="dxai-grp-label">自社アプリ</span><ul class="dxai-cloud"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><b>日報</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><b>GPS</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5l-6 6a1.8 1.8 0 0 0 2.6 2.6l6-6a4 4 0 0 0 5-5.4l-2.5 2.5-2.2-.4-.4-2.2z"/></svg><b>車両整備</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><b>点呼・勤怠</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>納品管理</b></li></ul></div><div class="dxai-grp ext"><span class="dxai-grp-label">外部データ</span><ul class="dxai-cloud"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20M6 15h4"/></svg><b>ETC明細</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h5"/></svg><b>伝票</b></li></ul></div></div>
@@ -1570,6 +1586,6 @@
   <a href="/contact" class="side-cta gold" data-hide-at=".dx-cta">開発を<wbr>相談</a>
 
   <div id="footer-placeholder"></div>
-  <script src="js/common.js?v=20261211-2"></script>
+  <script src="js/common.js?v=20261215-1"></script>
 </body>
 </html>
