@@ -409,4 +409,4 @@ document.addEventListener("DOMContentLoaded", function() {
 
 document.addEventListener("DOMContentLoaded",function(){var p=(location.pathname.split("/").pop()||"").replace(".html","");if(/^dx$/.test(p)){var a=document.getElementById("menu-dx");if(a)a.setAttribute("aria-current","page")}if(/^access$/.test(p)){var c=document.getElementById("menu-company"),d=document.getElementById("menu-access");if(c)c.removeAttribute("style");if(d)d.setAttribute("aria-current","page")}});
 
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".wk-b");if(!b)return;var o=b.closest(".wk").classList.toggle("on");b.setAttribute("aria-expanded",o);b.firstChild.innerHTML=o?"閉じる":"例を<wbr>見る"});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".wk-b");if(!b)return;var o=b.closest(".wk").classList.toggle("on");b.setAttribute("aria-expanded",o)});
