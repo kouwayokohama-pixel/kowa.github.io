@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://kowa-yokohama.com/images/TOP.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261228-4" />
+  <link rel="stylesheet" href="css/styles.css?v=20261229-1" />
 
   <style>
     
@@ -1049,7 +1049,7 @@
     .led { display: none; }
     @media (min-width: 769px) {
       .led.on { display: block; position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-      .led-b { position: absolute; left: 0; top: 0; overflow: visible; filter: blur(3px); will-change: opacity; }
+      .led-b { position: absolute; left: 0; top: 0; width: 100%; height: 100%;  overflow: visible; filter: blur(3px); will-change: opacity; }
       .led-p { position: absolute; box-sizing: border-box; width: 16em; transform: perspective(48em) rotateY(17deg); transform-origin: 100% 50%; will-change: opacity; }
       .led-p::before { content: ''; position: absolute; inset: -.5em -.6em; filter: blur(.55em); }
       .led-p img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 95%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 95%, transparent); mask-composite: intersect; }
@@ -1290,7 +1290,7 @@ document.addEventListener('DOMContentLoaded',function(){Promise.all([].map.call(
   </section>
 
   <div id="footer-placeholder"></div>
-  <script src="js/common.js?v=20261228-4"></script>
+  <script src="js/common.js?v=20261229-1"></script>
 <script>
 (function(){
   /* 道路・ガードレール・街灯を、トラックの写真と同じ消失点の遠近で描く */
@@ -1429,7 +1429,7 @@ document.addEventListener('DOMContentLoaded',function(){Promise.all([].map.call(
   /* PC：下の項目にカーソルを合わせると、2台目のヘッドライトから写真を映す(12/28)。隣の項目へ移ると写真だけ替わる */
   var ledOn=false;
   (function(){var led=hero.querySelector('.led');if(!led)return;
-    var M=['食品・什器配送、引越など','1972年創業、横浜の運送会社','夏休みは30日間有','2025年、新事務所を開設','業務アプリを自社で開発'],
+    var M=['食品・什器配送、引越など','1972年創業、横浜の運送会社','夏休みは30日間有','業務アプリを自社で開発','2025年、新事務所を開設'],
       im=led.querySelector('img'),tx=led.querySelector('.led-w'),pp=led.querySelector('.led-p'),bm=led.querySelector('.led-b'),ps=bm.querySelectorAll('path'),gr=bm.querySelector('linearGradient'),lp=side.querySelectorAll('.sc-lamp'),pre=false,cur=-1,tm=0,ta=[];
     function put(){ /* 光の出どころ＝2台目の左右のライト。写真は合わせた項目の真上(12/28)。右のトラックにかかる項目は、トラックの左まで寄せる */
       var o=hero.getBoundingClientRect(),d=box.querySelector('.db-in').getBoundingClientRect(),
@@ -1442,14 +1442,14 @@ document.addEventListener('DOMContentLoaded',function(){Promise.all([].map.call(
     if(!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
     function show(i){clearTimeout(tm);if(i===cur||scrollY>H*.02)return;
       var first=cur<0;ta.forEach(function(a){a.cancel()});ta=[];cur=i;
-      ev=null;ledOn=true;led.classList.add('on');im.src='images/led-'+(i||5)+'.webp';tx.textContent=M[i];put();if(still)return;
+      ev=null;ledOn=true;led.classList.add('on');im.src='images/led-'+[5,1,2,4,3][i]+'.webp';tx.textContent=M[i];put();if(still)return;
       if(first)ta=[bm.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'}),pp.animate([{opacity:0},{opacity:.7,offset:.45},{opacity:.45,offset:.6},{opacity:1}],{duration:420,delay:90,fill:'backwards'})];
       else ta=[bm,pp].map(function(e){return e.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})})}
     function hide(e){clearTimeout(tm);tm=setTimeout(function(){if(cur<0)return;cur=-1;var end=function(){if(cur<0){ledOn=false;wait=4;led.classList.remove('on')}};if(still)return end();
       var a=led.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});ta.push(a);a.onfinish=function(){end();a.cancel()}},e===0?0:120)}
     its.forEach(function(e,i){e.addEventListener('mouseenter',function(){show(i)})});
     box.querySelector('.db-in').addEventListener('mouseleave',hide);/* カーソルを置いたままスクロールしても残さない。上まで戻ったら、置いてある項目をまた映す(12/28) */addEventListener('scroll',function(){var up=scrollY<=H*.02;if(!up&&cur>=0&&!led.dataset.x){led.dataset.x=1;hide(0)}else if(up){delete led.dataset.x;if(cur<0)its.forEach(function(e,i){if(e.matches(':hover'))show(i)})}},{passive:true});addEventListener('resize',function(){if(cur>=0)put()});
-    box.addEventListener('mouseenter',function(){if(pre)return;pre=true;M.forEach(function(_,i){new Image().src='images/led-'+(i||5)+'.webp'})})})();
+    box.addEventListener('mouseenter',function(){if(pre)return;pre=true;M.forEach(function(_,i){new Image().src='images/led-'+[5,1,2,4,3][i]+'.webp'})})})();
   var bird=null,bw=1.5;function events(d){if(bird){if(!bird.step(d)){bird=null;bw=14}}else if((bw-=d)<=0)bird=gull();if(ev){if(!ev.step(d)){ev=null;wait=9}return}if(ledOn)return;wait-=d;if(wait<=0)ev=(mqP.matches?[chatora,hachi][n++%4]:list[n++%list.length])()}
   /* スマホは場面が切り替わる間、描画を止める(拡大の動きと重なるとカクつく) */
   var vv=V;
