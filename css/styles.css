@@ -1809,24 +1809,23 @@ html .ac-car { display: flex; align-items: stretch; margin-bottom: 48px; }
 html .ac-car ul { flex: 1 1 0; min-width: 0; margin: 0; padding: 0; list-style: none; }
 html .ac-car li { display: flex; align-items: center; height: 50px; }
 html .ac-car li > span { flex: none; width: 330px; } html .ac-car small { margin-left: 10px; }
-html .ac-car i, html .ac-bs .go { position: relative; flex: 1 1 0; font-style: normal; text-align: center; }
-html .ac-car i::before, html .ac-bs .go::before { content: ''; position: absolute; left: 0; right: 10px; top: 50%; border-top: 2px solid #8fb0e6; }
-html .ac-car i::after, html .ac-bs .go::after { content: ''; position: absolute; right: 4px; top: calc(50% - 6px); border: 7px solid transparent; border-left: 10px solid #1f5fd6; border-right: 0; }
-html .ac-fl em { position: relative; display: inline-block; padding: 0 14px; background: #f0f7ff; }
+html .ac-car i, html .ac-bs .go { display: flex; flex: 1 1 0; align-items: center; margin-right: 5px; font-style: normal; }
+html .ac-car i::before, html .ac-bs .go::before { content: ''; flex: 1 1 0; height: 2px; background: #5b8be0; }
+html .ac-car i::after, html .ac-bs .go::after { content: ''; flex: 1 1 0; height: 14px; background: #5b8be0; clip-path: polygon(0 6px, calc(100% - 10px) 6px, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, calc(100% - 10px) 8px, 0 8px); }
+html .ac-fl em { padding: 0 14px; }
 html .ac-car p, html .ac-bs li:not(.go) { background: #fff; border: 1px solid #a9bfde; border-radius: 8px; }
 html .ac-car p, html .ac-bs li.end { border: 2px solid #1f5fd6; }
 html .ac-car p { display: flex; flex: none; align-items: center; justify-content: center; width: 220px; margin: 0; font-size: 20px; font-weight: 700; color: #10264f; }
 html .ac-bs { display: flex; align-items: stretch; margin: 0; padding: 0; list-style: none; }
 html .ac-bs li:not(.go) { display: flex; flex: none; flex-direction: column; justify-content: center; width: 220px; min-height: 76px; text-align: center; }
-html .ac-bs .go { display: flex; align-items: center; justify-content: center; } html .ac-bs .end b { font-size: 20px; }
+html .ac-bs .end b { font-size: 20px; }
 @media (max-width: 960px) { html .ac-car li > span { width: 250px; } html .ac-car p, html .ac-bs li:not(.go) { width: 170px; } }
 @media (max-width: 768px) {
   html .ac-fl h3 { font-size: 18px; } html .ac-fl b { font-size: 16px; } html .ac-fl em { font-size: 14px; padding: 0 6px; }
   html .ac-car { margin-bottom: 36px; } html .ac-car li { height: 56px; } html .ac-car li > span { width: 136px; line-height: 1.35; } html .ac-car small { display: block; margin: 0; font-size: 13.5px; }
   html .ac-car p { width: 48px; font-size: 17px; } html .ac-car p span { writing-mode: vertical-rl; letter-spacing: .08em; }
   html .ac-bs { display: block; } html .ac-bs li:not(.go) { flex-direction: row; align-items: baseline; gap: 10px; width: auto; min-height: 0; padding: 10px 0; } html .ac-bs .end b { font-size: 17px; }
-  html .ac-bs .go { height: 58px; } html .ac-bs .go::before { left: 50%; right: auto; top: 0; bottom: 12px; border: 0; border-left: 2px solid #8fb0e6; } html .ac-bs .go::after { right: auto; left: calc(50% - 6px); top: auto; bottom: 4px; border: 7px solid transparent; border-top: 10px solid #1f5fd6; border-bottom: 0; }
-  html .ac-bs .go em { top: -4px; }
+  html .ac-bs .go { flex-direction: column; height: 72px; margin: 0 0 4px; } html .ac-bs .go::before { width: 2px; height: auto; } html .ac-bs .go::after { width: 14px; height: auto; clip-path: polygon(6px 0, 8px 0, 8px calc(100% - 10px), 100% calc(100% - 10px), 50% 100%, 0 calc(100% - 10px), 6px calc(100% - 10px)); }
 }
 /* 紹介資料の帯(左に資料の中身の画像) */
 html .dx-pdf { display: flex; align-items: center; gap: 14px; height: 90px; margin: 48px 0 0; padding: 0 18px 0 0; overflow: hidden; background: #d3e4fc; border: 2px solid #1f5fd6; border-radius: 8px; color: #10264f; text-decoration: none; }
@@ -1836,3 +1835,4 @@ html .dx-pdf em { flex: none; margin-left: auto; padding: 10px 30px; background:
 html .dx-pdf:hover em, html .dx-pdf:focus-visible em { background: #eef5ff; }
 @media (max-width: 1100px) { html .dx-pdf picture { flex-basis: 250px; } html .dx-pdf b { font-size: 20px; } }
 @media (max-width: 768px) { html .dx-pdf { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 0 14px; height: auto; margin-top: 36px; padding: 0 14px 0 0; } html .dx-pdf picture { position: relative; grid-row: 1 / 4; margin: 0; } html .dx-pdf img { position: absolute; inset: 0; } html .dx-pdf b { padding-top: 12px; font-size: 18px; } html .dx-pdf small { font-size: 14px; } html .dx-pdf em { margin: 8px 0 12px; padding: 7px; text-align: center; font-size: 16px; } }
+html .dn-p { max-width: none; }
