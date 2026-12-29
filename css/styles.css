@@ -1799,12 +1799,33 @@ html .dn-op .op-s { display: none; }
 @media (max-width: 768px) { html .dn-op { gap: 0; } html .dn-op > li > div { align-items: start; row-gap: 0; } html .dn-op > li:last-child > div:first-of-type { padding-top: 14px; } }
 
 /* 自社システム: 紹介資料(PDF) */
-html .dx-pdf { display: flex; align-items: center; gap: 36px; max-width: 520px; margin: 64px auto 0; padding: 28px 36px; background: #fff; border: 1px solid #c9d8ee; border-radius: 10px; color: #10264f; text-decoration: none; transition: border-color .2s; }
+html .dx-pdf { display: flex; align-items: center; gap: 14px; margin: 48px 0 0; padding: 14px 24px; background: #fff; border: 1px solid #c9d8ee; border-radius: 8px; color: #10264f; text-decoration: none; transition: border-color .2s; }
 html .dx-pdf:hover, html .dx-pdf:focus-visible { border-color: #1f5fd6; }
-html .dx-pdf img { flex: none; width: 150px; height: auto; border: 1px solid #d5e0ef; }
-html .dx-pdf span { display: block; min-width: 0; }
-html .dx-pdf b { display: block; font-size: 22px; line-height: 1.5; }
-html .dx-pdf i { display: block; margin: 6px 0 16px; font-style: normal; font-size: 16px; line-height: 1.7; }
-html .dx-pdf em { display: inline-block; padding: 9px 22px; border: 1px solid #1f5fd6; border-radius: 6px; font-style: normal; font-weight: 700; font-size: 16px; color: #1c56c9; }
-html .dx-pdf small { display: block; margin-top: 8px; font-size: 14px; color: #4a5c7a; }
-@media (max-width: 768px) { html .dx-pdf { gap: 18px; margin-top: 40px; padding: 18px 16px; } html .dx-pdf img { width: 104px; } html .dx-pdf b { font-size: 18px; } html .dx-pdf i { margin: 4px 0 12px; font-size: 15px; } html .dx-pdf em { padding: 8px 16px; font-size: 15px; } }
+html .dx-pdf svg { flex: none; width: 26px; height: 26px; fill: none; stroke: #1f5fd6; stroke-width: 1.6; stroke-linejoin: round; }
+html .dx-pdf b { font-size: 19px; line-height: 1.5; }
+html .dx-pdf small { font-size: 14px; color: #4a5c7a; }
+html .dx-pdf em { margin-left: auto; font-style: normal; font-weight: 700; font-size: 16px; color: #1c56c9; text-decoration: underline; text-underline-offset: 4px; }
+html .dx-pdf + .dn-ct { margin-top: 16px; }
+@media (max-width: 768px) { html .dx-pdf { flex-wrap: wrap; gap: 0 10px; margin-top: 36px; padding: 12px 14px; } html .dx-pdf b { font-size: 17px; } html .dx-pdf small { order: 4; flex: 1 0 100%; padding-left: 36px; font-size: 13.5px; } html .dx-pdf em { font-size: 15px; } }
+@media (min-width: 769px) and (max-width: 1100px) { html .sf4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* アクセス: 略図 */
+html .ac-t2 { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 72px; align-items: center; }
+html .ac-map { display: block; width: 100%; height: auto; font-family: inherit; }
+html .ac-map .bg { fill: #fff; }
+html .ac-map .bp { fill: none; stroke: #c4d3ea; stroke-width: 10; }
+html .ac-map .sp { fill: none; stroke: #8fb0e6; stroke-width: 1.4; stroke-dasharray: 3 4; }
+html .ac-map .rl path { fill: none; stroke: #5d6f8f; stroke-width: 6; } html .ac-map .rd path { fill: none; stroke: #fff; stroke-width: 3.4; stroke-dasharray: 9 9; }
+html .ac-map .st { fill: #fff; stroke: #10264f; stroke-width: 3; } html .ac-map .ic { fill: #1f5fd6; stroke: #fff; stroke-width: 2; }
+html .ac-map text { fill: #10264f; font-size: 15px; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+html .ac-map .n { font-weight: 700; } html .ac-map .m { font-size: 13.5px; } html .ac-map .t { font-size: 16px; font-weight: 700; fill: #b45200; }
+html .ac-map .r { font-size: 12px; fill: #4a5c7a; } html .ac-map .hq { fill: #17356f; } html .ac-map .hn { fill: #fff; stroke: none; font-weight: 700; font-size: 15px; }
+html .ac-nt { margin: 10px 0 0; font-size: 14px; color: #3d5075; }
+html .ac-bus h3 { margin: 0 0 20px; font-size: 20px; font-weight: 700; color: #10264f; }
+html .ac-bus ol { margin: 0; padding: 0; list-style: none; color: #10264f; }
+html .ac-bus li { position: relative; padding: 0 0 0 36px; font-size: 18px; line-height: 1.5; }
+html .ac-bus li small { margin-left: 10px; font-size: 14px; color: #3d5075; }
+html .ac-bus li:not(.go)::before { content: ''; position: absolute; z-index: 1; left: 4px; top: 6px; width: 15px; height: 15px; box-sizing: border-box; border: 3px solid #10264f; border-radius: 50%; background: #fff; }
+html .ac-bus li.end::before { background: #17356f; }
+html .ac-bus li.go { padding-top: 14px; padding-bottom: 14px; font-size: 16px; } html .ac-bus li.go b { margin-left: 8px; font-size: 18px; color: #b45200; }
+html .ac-bus li.go::before { content: ''; position: absolute; left: 10px; top: -12px; bottom: -12px; border-left: 3px solid #8fb0e6; }
+@media (max-width: 768px) { html .ac-t2 { grid-template-columns: minmax(0, 1fr); gap: 34px; } html .ac-bus h3 { font-size: 18px; margin-bottom: 16px; } }
