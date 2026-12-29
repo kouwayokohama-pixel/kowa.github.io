@@ -358,17 +358,39 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
   // スクロールフェードイン
+  // 写真は、画面に入る前に読み込みと展開を済ませておく（動いている最中に展開すると、Safariで止まって見えるため）
+  const ready = new WeakMap();
+  const prepare = (el) => {
+    if (!ready.has(el)) {
+      ready.set(el, Promise.all([...el.querySelectorAll('img')].map(img => {
+        img.loading = 'eager';
+        return img.decode ? img.decode().catch(() => {}) : null;
+      })));
+    }
+    return ready.get(el);
+  };
+  const nearObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        nearObserver.unobserve(entry.target);
+        prepare(entry.target);
+      }
+    });
+  }, { rootMargin: '900px 0px' });
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+        const el = entry.target;
+        observer.unobserve(el);
+        // 写真の準備を待ってから動かす。通信が遅い時は0.7秒で待つのをやめる
+        Promise.race([prepare(el), new Promise(r => setTimeout(r, 700))])
+          .then(() => requestAnimationFrame(() => el.classList.add('visible')));
       }
     });
   }, { root: null, rootMargin: '0px', threshold: 0.1 });
   
   setTimeout(() => {
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    document.querySelectorAll('.fade-up').forEach(el => { nearObserver.observe(el); observer.observe(el); });
   }, 100);
 });
 // タッチ・クリックした場所に、水の雫が落ちたような波紋を出す
