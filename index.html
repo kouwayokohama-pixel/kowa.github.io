@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://kowa-yokohama.com/images/TOP.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261229-16" />
+  <link rel="stylesheet" href="css/styles.css?v=20261229-17" />
 
   <style>
     
@@ -1049,10 +1049,9 @@
     .led { display: none; }
     @media (min-width: 769px) {
       .led.on { display: block; position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-      .led-b { position: absolute; left: 0; top: 0; width: 100%; height: 100%;  overflow: visible; filter: blur(3px); will-change: opacity; }
-      .led-p { position: absolute; box-sizing: border-box; width: 16em; transform: perspective(48em) rotateY(17deg); transform-origin: 100% 50%; will-change: opacity; }
-      .led-p::before { content: ''; position: absolute; inset: -.5em -.6em; filter: blur(.55em); }
-      .led-p img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 95%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 95%, transparent); mask-composite: intersect; }
+      .led-p { position: absolute; box-sizing: border-box; width: 16em; padding: .4em .4em 0; border-radius: 10px; background: #fff; box-shadow: 0 10px 28px rgba(16,38,79,.28); transform-origin: var(--ax, 50%) 100%; will-change: opacity, transform; }
+      .led-p::after { content: ''; position: absolute; left: var(--ax, 50%); bottom: -9px; margin-left: -10px; border: 10px solid transparent; border-top-color: #fff; border-bottom: 0; }
+      .led-p img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 6px; }
       .led-w { position: relative; display: block; padding: .3em 0 .35em; font: 700 1.06em/1.4 'Noto Sans JP', sans-serif; text-align: center; white-space: nowrap; }
     }
     
@@ -1151,22 +1150,20 @@ document.addEventListener('DOMContentLoaded',function(){Promise.all([].map.call(
       <canvas class="sc-road"></canvas>
       <div class="sc-cars">
       <div class="sc-side">
-        <div class="sc-body"><img src="images/hiru-truckL.webp" alt="" width="2088" height="1406"><i class="sc-lamp" style="--w:190;left:24.15%;top:78.03%"></i><i class="sc-lamp" style="--w:110;left:5.19%;top:74.92%"></i></div>
+        <div class="sc-body"><img src="images/hiru-truckL.webp" alt="" width="2088" height="1406"></div>
         <div class="sc-tire"><img src="images/hiru-wheel-base.webp" alt=""><img src="images/hiru-wheel-spin.webp" alt=""></div>
       </div>
       <div class="sc-truck">
         <div class="sc-body">
           <img src="images/hiru-truckR.webp" alt="" width="1860" height="1406">
           <div class="sc-shine"><i></i></div>
-          <i class="sc-lamp" style="--w:190;left:27.10%;top:78.03%"></i>
-          <i class="sc-lamp" style="--w:110;left:5.82%;top:74.92%"></i>
         </div>
         <div class="sc-tire"><img src="images/hiru-wheel-base.webp" alt=""><img src="images/hiru-wheel-spin.webp" alt=""></div>
       </div>
       </div>
       <div class="sc-dim"></div>
     </div>
-    <div class="led" aria-hidden="true"><svg class="led-b" width="1" height="1"><defs><linearGradient id="ledG" gradientUnits="userSpaceOnUse"><stop offset="0" class="lg0"/><stop offset=".3" class="lg1"/><stop offset="1" class="lg2"/></linearGradient></defs><path fill="url(#ledG)"/><path fill="url(#ledG)"/></svg><span class="led-p"><img src="images/led-5.webp" loading="lazy" alt="" width="360" height="240"><span class="led-w"></span></span></div>
+    <div class="led" aria-hidden="true"><span class="led-p"><img src="images/led-5.webp" loading="lazy" alt="" width="360" height="240"><span class="led-w"></span></span></div>
     <div class="dbar" aria-hidden="true"><div class="db-road"><i></i></div><div class="db-in"><a href="/logistics" tabindex="-1"><b>事業内容</b><span>LOGISTICS</span></a><a href="/company" tabindex="-1"><b>会社情報</b><span>COMPANY</span></a><a href="/recruit" tabindex="-1"><b>採用情報<em>募集中</em></b><span>RECRUIT</span></a><a href="/dx" tabindex="-1"><b>自社システム</b><span>DX</span></a><a href="/access" tabindex="-1"><b>アクセス</b><span>ACCESS</span></a></div></div>
     <div class="container hero-content fade-up">
       <h1 class="hero-heading">
@@ -1290,7 +1287,7 @@ document.addEventListener('DOMContentLoaded',function(){Promise.all([].map.call(
   </section>
 
   <div id="footer-placeholder"></div>
-  <script src="js/common.js?v=20261229-16"></script>
+  <script src="js/common.js?v=20261229-17"></script>
 <script>
 (function(){
   /* 道路・ガードレール・街灯を、トラックの写真と同じ消失点の遠近で描く */
@@ -1341,48 +1338,13 @@ document.addEventListener('DOMContentLoaded',function(){Promise.all([].map.call(
   }
   /* ===== 道路にときどき現れるもの（1つずつ・数秒おき） ===== */
   var ev=null,wait=!mqP.matches?4:3,n=0;
-  /* 2台が車線どおりに並んで走り、それぞれのヘッドライトがボタンを1つずつ映し続ける（PC） */
-  var cars=hero.querySelector('.sc-cars'),side=hero.querySelector('.sc-side'),lit=false;
-  function light2(){if(lit||!mqP.matches)return;lit=true;
-    [side,truck].forEach(function(el,i){[].forEach.call(el.querySelectorAll('.sc-lamp'),function(l){var b='translate(-50%,-50%) scale(';l.animate([1,1.7,1,1.7,1.1].map(function(s){return{transform:b+s+')'}}),{duration:620,delay:i*260,fill:'forwards'})})});}
-  /* 猫：ガードレールの上を、トラックと並んで走っていく。m=[体, しま/背中, 腹・口元] */
-  function cat(m){return function(){
-    var t=0,T=11,x0=truck.offsetLeft+truck.offsetWidth*(mqP.matches?.1:.35),xs=mqP.matches?W*.27:W*.17,E=function(u){return u*u*(3-2*u)};
-    function line(p,w,c){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(p[0],p[1]);if(p.length>6)g.bezierCurveTo(p[2],p[3],p[4],p[5],p[6],p[7]);else g.quadraticCurveTo(p[2],p[3],p[4],p[5]);g.stroke()}
-    function leg(x,y,a,c,b){var r=Math.sin(a),up=Math.max(0,Math.cos(a));line([x,y,x+(b?.07:-.03)+r*.05,y+.17,x-r*.17,-.02-up*.11],.085,c);line([x-r*.17,-.025-up*.11,x-r*.17-.02,-.022-up*.11,x-r*.17-.05,-.02-up*.11],.07,m[2])}
-    return{step:function(d){t+=d;return t<T},draw:function(){
-      var x=t<3.2?x0+(xs-x0)*E(t/3.2):t<8?xs+Math.sin((t-3.2)*1.15)*W*.018:xs-(xs+W*.22)*Math.pow((t-8)/3,2),z=F*LR[1]/(x-VX),y=VY+F*.38/z,s=F*(mqP.matches?.86:.8)/z,a=t*8.5,h=Math.abs(Math.sin(a))*.045;
-      g.save();g.beginPath();g.rect(0,0,W,H);g.clip();g.translate(x,y);g.rotate(Math.atan2(F*.38/z,-(F*10.4/z))-Math.PI);g.scale(s,s);g.lineCap=g.lineJoin='round';
-      var by=-.46-h,D='rgba(0,0,0,.2)';
-      line([.40,by+.0,.62,by-.02,.62,by-.34,.80+Math.sin(t*5)*.05,by-.36+Math.cos(t*5)*.03],.085,m[1]);
-      leg(-.22,by+.13,a+2.6,m[1]);leg(.30,by+.10,a+.6,m[1],1);
-      g.fillStyle=m[0];g.beginPath();g.moveTo(-.40,by-.06);g.bezierCurveTo(-.25,by-.21,.20,by-.23,.40,by-.10);g.bezierCurveTo(.50,by+.02,.46,by+.17,.32,by+.17);g.bezierCurveTo(.12,by+.10,-.05,by+.20,-.26,by+.18);g.bezierCurveTo(-.42,by+.16,-.46,by+.02,-.40,by-.06);g.fill();
-      g.strokeStyle=m[1];g.lineWidth=.045;[-.10,.04,.18,.31].forEach(function(q){g.beginPath();g.moveTo(q,by-.175);g.quadraticCurveTo(q+.04,by-.1,q+.02,by-.02);g.stroke()});
-      leg(-.27,by+.12,a,m[0]);leg(.36,by+.08,a+3.6,m[0],1);
-      var hx=-.50,hy=by-.17+Math.sin(a*2)*.012;
-      [[-.13,-.10,-.15,-.29,.0,-.17],[.02,-.17,.13,-.31,.15,-.08]].forEach(function(e){g.fillStyle=m[0];g.beginPath();g.moveTo(hx+e[0],hy+e[1]);g.lineTo(hx+e[2],hy+e[3]);g.lineTo(hx+e[4],hy+e[5]);g.fill();g.fillStyle='#f0a9a0';g.beginPath();g.moveTo(hx+e[0]*.8+e[2]*.1+e[4]*.1,hy+e[1]*.85+e[3]*.15);g.lineTo(hx+e[2]*.8+(e[0]+e[4])*.1,hy+e[3]*.82+(e[1]+e[5])*.09);g.lineTo(hx+e[4]*.8+e[2]*.1+e[0]*.1,hy+e[5]*.85+e[3]*.15);g.fill()});
-      g.fillStyle=m[0];g.beginPath();g.ellipse(hx,hy,.195,.17,0,0,7);g.fill();
-      g.fillStyle=m[2];g.beginPath();g.ellipse(hx-.065,hy+.075,.105,.075,0,0,7);g.fill();
-      g.strokeStyle=m[1];g.lineWidth=.026;[-.055,0,.055].forEach(function(q){g.beginPath();g.moveTo(hx-.02+q,hy-.155);g.lineTo(hx-.02+q*.8,hy-.09);g.stroke()});
-      g.fillStyle='#20242b';[-.115,.035].forEach(function(q){g.beginPath();g.ellipse(hx+q,hy-.01,.025,.034,0,0,7);g.fill()});
-      g.fillStyle='#fff';[-.122,.028].forEach(function(q){g.beginPath();g.arc(hx+q,hy-.022,.009,0,7);g.fill()});
-      g.fillStyle='#e58d85';g.beginPath();g.ellipse(hx-.075,hy+.045,.02,.014,0,0,7);g.fill();
-      g.strokeStyle='#5a4a42';g.lineWidth=.011;g.beginPath();g.moveTo(hx-.115,hy+.082);g.quadraticCurveTo(hx-.093,hy+.1,hx-.075,hy+.06);g.quadraticCurveTo(hx-.055,hy+.1,hx-.033,hy+.082);g.stroke();
-      g.restore()}}}}
-  var chatora=cat(['#f0a044','#cf7424','#fff6e8']),hachi=cat(['#3b4048','#23272d','#ffffff']);
+  var cars=hero.querySelector('.sc-cars'),side=hero.querySelector('.sc-side');
   function gull(){ /* カモメが空を横切る */
     var t=0,B=[[0,0,1],[.05,.035,.8],[.085,-.02,.72],[.14,.02,.9],[.19,.05,.65]],s0=Math.max(10,W*.012);
     return{step:function(d){t+=d;return t<15},draw:function(){g.save();g.lineCap=g.lineJoin='round';B.forEach(function(b,i){var x=W*(1.06+b[0]-t*.085),y=VY*((mqP.matches?.60:.80)+b[1])+Math.sin(t*.9+i)*H*.012,s=s0*b[2],f=Math.sin(t*5.2+i*1.7)*.55;
       g.strokeStyle='#fff';g.lineWidth=s*.24;g.beginPath();g.moveTo(x-s*1.25,y-s*f*.9);g.quadraticCurveTo(x-s*.55,y-s*(.35+f*.5),x,y);g.quadraticCurveTo(x+s*.55,y-s*(.35+f*.5),x+s*1.25,y-s*f*.9);g.stroke();
       g.strokeStyle='#5d6b7d';g.lineWidth=s*.2;g.beginPath();g.moveTo(x-s*1.25,y-s*f*.9);g.lineTo(x-s*1.02,y-s*(f*.88+.08));g.moveTo(x+s*1.25,y-s*f*.9);g.lineTo(x+s*1.02,y-s*(f*.88+.08));g.stroke();
       g.fillStyle='#fff';g.beginPath();g.ellipse(x-s*.08,y+s*.04,s*.42,s*.15,0,0,7);g.fill()});g.restore()}}}
-  function fire(){ /* みなとみらいの花火：文字の無い右の空に3発。色は青・白・オレンジ */
-    var t=0,C=['150,190,255','255,255,255','255,170,90'],B=[[.83,.40,0,.105,0],[.93,.30,.9,.13,2],[.80,.50,1.9,.1,1],[.88,.34,2.9,.14,0]].map(function(b){var p=[];for(var i=0;i<130;i++){var a=i/130*6.283+Math.random()*.06,r=[1,.8,.55,.94,.32][i%5];var q=r*(.84+Math.random()*.3);p.push([Math.cos(a)*q,Math.sin(a)*q,i%3])}return b.concat([p])});
-    return{step:function(d){t+=d;return t<6.6},draw:function(){g.save();g.globalCompositeOperation='lighter';g.lineCap='round';B.forEach(function(b){var u=t-b[2],x=W*b[0],y=VY*b[1],R=Math.min(H*b[3],W*b[3]*.42);if(u<0||u>3.6)return;
-      if(u<.8){var k=u/.8,yy=VY-(VY-y)*(1-(1-k)*(1-k));g.strokeStyle='rgba(255,220,170,'+(.75*(1-k*.6))+')';g.lineWidth=1.6;g.beginPath();g.moveTo(x,yy);g.lineTo(x,yy+H*.045*(1-k));g.stroke();return}
-      u-=.8;var q=1-Math.exp(-u*3.1),q0=1-Math.exp(-Math.max(0,u-.42)*3.1),f=Math.max(0,1-u/2.1)*(u>1?.75+.25*Math.random():1),dy=u*u*H*.007;
-      if(u<.25){g.globalAlpha=1-u*4;var gr=R*.9;g.drawImage(gLamp,x-gr,y-gr,gr*2,gr*2);g.globalAlpha=1}
-      [0,1].forEach(function(z){g.strokeStyle='rgba('+(z?'255,255,255':C[b[4]])+','+(f*(z?.7:.9))+')';g.lineWidth=z?1.5:2.2;g.beginPath();b[5].forEach(function(p){if((p[2]===0)!==!!z)return;g.moveTo(x+p[0]*R*q0,y+p[1]*R*q0+dy*.8);g.lineTo(x+p[0]*R*q,y+p[1]*R*q+dy)});g.stroke()})});g.restore()}}}
   /* ===== 下のバー：トラックが着いたら左右から項目が入る。===== */
   var root=document.documentElement,box=hero.querySelector('.dbar'),its=[].slice.call(box.querySelectorAll('a'));
   function rail(){if(!mqP.matches||root.classList.contains('rail-on'))return;root.classList.add('rail-on');}
@@ -1424,33 +1386,26 @@ document.addEventListener('DOMContentLoaded',function(){Promise.all([].map.call(
   /* 奥からトラックが走ってきて、着いたら看板が立ち、2台目が並んだらボタンが光る */
   var here=still||!hero.animate;
   truck.addEventListener('animationend',function(e){if(e.animationName==='scIn'){here=true;rail()}});
-  side.addEventListener('animationend',function(e){if(e.target===side)light2()});
-  var list=[chatora,hachi];
-  /* PC：下の項目にカーソルを合わせると、2台目のヘッドライトから写真を映す(12/28)。隣の項目へ移ると写真だけ替わる */
+  /* PC：下の項目にカーソルを合わせると、写真がその項目から浮き出る(12/29) */
   var ledOn=false;
   (function(){var led=hero.querySelector('.led');if(!led)return;
     var M=['食品・什器配送、引越など','1972年創業、横浜の運送会社','夏休みは30日間有','業務アプリを自社で開発','2025年、新事務所を開設'],
-      im=led.querySelector('img'),tx=led.querySelector('.led-w'),pp=led.querySelector('.led-p'),bm=led.querySelector('.led-b'),ps=bm.querySelectorAll('path'),gr=bm.querySelector('linearGradient'),lp=side.querySelectorAll('.sc-lamp'),pre=false,cur=-1,tm=0,ta=[];
-    function put(){ /* 光の出どころ＝2台目の左右のライト。写真は合わせた項目の真上(12/28)。右のトラックにかかる項目は、トラックの左まで寄せる */
+      im=led.querySelector('img'),tx=led.querySelector('.led-w'),pp=led.querySelector('.led-p'),pre=false,cur=-1,tm=0,ta=[];
+    function put(){ /* 写真は合わせた項目の真上。端の項目は帯の幅に収める。矢印は項目の中央 */
       var o=hero.getBoundingClientRect(),d=box.querySelector('.db-in').getBoundingClientRect(),
-        L=[].map.call(lp,function(e){var r=e.getBoundingClientRect();return[r.left+r.width/2-o.left,r.top+r.height/2-o.top]}).sort(function(a,b){return a[0]-b[0]}),
-        room=d.top-hero.querySelector('.hero-sub').getBoundingClientRect().bottom-50,w=Math.max(180,Math.min(268,room/.82,L[0][0]*.45)),bt=d.top-o.top-22;
-      pp.style.fontSize=w/16+'px';var it=its[Math.max(0,cur)].getBoundingClientRect();pp.style.left=Math.max(d.left-o.left,Math.min(it.left+it.width/2-o.left-w/2,L[0][0]-w*1.3))+'px';pp.style.top=bt-pp.offsetHeight+'px';
-      var r=pp.getBoundingClientRect(),x=r.left-o.left+4,y0=r.top-o.top,y1=r.bottom-o.top;
-      L.forEach(function(q,i){ps[i].setAttribute('d','M'+q[0]+' '+(q[1]-4)+'L'+x+' '+y0+'V'+y1+'L'+q[0]+' '+(q[1]+4)+'Z');ps[i].style.opacity=i?.45:1});
-      gr.setAttribute('x1',L[0][0]);gr.setAttribute('x2',x);gr.setAttribute('y1',0);gr.setAttribute('y2',0)}
+        room=d.top-hero.querySelector('.hero-sub').getBoundingClientRect().bottom-50,w=Math.max(180,Math.min(280,room/.86)),it=its[Math.max(0,cur)].getBoundingClientRect(),c=it.left+it.width/2,l=Math.max(d.left,Math.min(c-w/2,d.right-w));
+      pp.style.fontSize=w/16+'px';pp.style.setProperty('--ax',(c-l)+'px');pp.style.left=l-o.left+'px';pp.style.top=d.top-o.top-16-pp.offsetHeight+'px'}
     if(!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
     function show(i){clearTimeout(tm);if(i===cur||scrollY>H*.02)return;
-      var first=cur<0;ta.forEach(function(a){a.cancel()});ta=[];cur=i;
+      ta.forEach(function(a){a.cancel()});ta=[];cur=i;
       ev=null;ledOn=true;led.classList.add('on');im.src='images/led-'+[5,1,2,4,3][i]+'.webp';tx.textContent=M[i];put();if(still)return;
-      if(first)ta=[bm.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'}),pp.animate([{opacity:0},{opacity:.7,offset:.45},{opacity:.45,offset:.6},{opacity:1}],{duration:420,delay:90,fill:'backwards'})];
-      else ta=[bm,pp].map(function(e){return e.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})})}
+      ta=[pp.animate([{opacity:0,transform:'translate3d(0,34px,0) scale(.86)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)'})]}
     function hide(e){clearTimeout(tm);tm=setTimeout(function(){if(cur<0)return;cur=-1;var end=function(){if(cur<0){ledOn=false;wait=4;led.classList.remove('on')}};if(still)return end();
-      var a=led.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});ta.push(a);a.onfinish=function(){end();a.cancel()}},e===0?0:120)}
+      var a=pp.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate3d(0,18px,0) scale(.94)'}],{duration:200,fill:'forwards'});ta.push(a);a.onfinish=function(){end();a.cancel()}},e===0?0:120)}
     its.forEach(function(e,i){e.addEventListener('mouseenter',function(){show(i)})});
     box.querySelector('.db-in').addEventListener('mouseleave',hide);/* カーソルを置いたままスクロールしても残さない。上まで戻ったら、置いてある項目をまた映す(12/28) */addEventListener('scroll',function(){var up=scrollY<=H*.02;if(!up&&cur>=0&&!led.dataset.x){led.dataset.x=1;hide(0)}else if(up){delete led.dataset.x;if(cur<0)its.forEach(function(e,i){if(e.matches(':hover'))show(i)})}},{passive:true});addEventListener('resize',function(){if(cur>=0)put()});
     box.addEventListener('mouseenter',function(){if(pre)return;pre=true;M.forEach(function(_,i){new Image().src='images/led-'+[5,1,2,4,3][i]+'.webp'})})})();
-  var bird=null,bw=1.5;function events(d){if(bird){if(!bird.step(d)){bird=null;bw=14}}else if((bw-=d)<=0)bird=gull();if(ev){if(!ev.step(d)){ev=null;wait=9}return}if(ledOn)return;wait-=d;if(wait<=0)ev=(mqP.matches?[chatora,hachi][n++%4]:list[n++%list.length])()}
+  var bird=null,bw=1.5;function events(d){if(bird){if(!bird.step(d)){bird=null;bw=14}}else if((bw-=d)<=0)bird=gull();if(ev){if(!ev.step(d)){ev=null;wait=9}return}}
   /* スマホは場面が切り替わる間、描画を止める(拡大の動きと重なるとカクつく) */
   var vv=V;
   function loop(t){requestAnimationFrame(loop);if(!on||spOff){t0=0;if(!spOff)vv=V;return}var d=t0?Math.min(.05,(t-t0)/1000):0;t0=t;vv+=((spOff?0:V)-vv)*(1-Math.exp(-d*7));pos=(pos+d*vv)%1820;if(here&&!spOff)events(d);draw(1820-pos)}
@@ -1461,8 +1416,7 @@ document.addEventListener('DOMContentLoaded',function(){Promise.all([].map.call(
     tick();setInterval(tick,1000)})();
   size();var pc=mqP.matches,oW=0,oH=0;function relay(){
     if(hero.clientWidth===oW&&hero.clientHeight===oH)return;size();oW=W;oH=H;lastP=-1;
-    if(pc!==mqP.matches){pc=mqP.matches;ledOn=false;hero.querySelector('.led').classList.remove('on');if(ev){ev=null;[truck].concat([].slice.call(truck.querySelectorAll('.sc-lamp'))).forEach(function(e){e.getAnimations().forEach(function(a){if(!a.animationName)a.cancel()})});}n=0;wait=6;
-      if(!pc){lit=false;[].forEach.call(truck.querySelectorAll('.sc-lamp'),function(e){e.getAnimations().forEach(function(a){if(!a.animationName)a.cancel()})})}}
+    if(pc!==mqP.matches){pc=mqP.matches;ledOn=false;hero.querySelector('.led').classList.remove('on');n=0;wait=6;}
     if(pc&&here)rail();scr()}addEventListener('resize',relay);
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[e.length-1].intersectionRatio>.12;hero.classList.toggle('is-off',spOff||!on)},{threshold:[0,.12,.3]}).observe(hero);
   /* スマホ：Safari のバーが引っ込んだ分だけ、地図を下へ広げる。バーが止まってから1回だけ、拡大(合成だけ)で動かす */
@@ -1473,7 +1427,7 @@ document.addEventListener('DOMContentLoaded',function(){Promise.all([].map.call(
       var big=Math.min((innerWidth-7-tr-24)/.855,480,h+e);m.style.setProperty('--k',(big/h).toFixed(3));m.parentNode.style.setProperty('--ky',Math.round((h+e-big)*.32)+'px')}
     function later(){clearTimeout(tm);tm=setTimeout(fit,160)}
     addEventListener('resize',later);if(window.visualViewport)visualViewport.addEventListener('resize',later);addEventListener('load',fit)})();
-  addEventListener('load',relay);if(still){rail();if(hero.animate)light2()}
+  addEventListener('load',relay);if(still){rail()}
   scr();
   /* 最初のアニメーションが奥へ抜ける頃から描き始める（読み込みの邪魔をしない） */
   draw(0);var R=document.documentElement,run=function(){requestAnimationFrame(loop)};if(!still){if(R.classList.contains('op-wait'))R.addEventListener('opgo',function(){setTimeout(run,1700)});else if(R.classList.contains('has-op'))setTimeout(run,1500);else run()}
