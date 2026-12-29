@@ -1836,3 +1836,10 @@ html .dx-pdf:hover em, html .dx-pdf:focus-visible em { background: #eef5ff; }
 @media (max-width: 1100px) { html .dx-pdf picture { flex-basis: 250px; } html .dx-pdf b { font-size: 20px; } }
 @media (max-width: 768px) { html .dx-pdf { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 0 14px; height: auto; margin-top: 36px; padding: 0 14px 0 0; } html .dx-pdf picture { position: relative; grid-row: 1 / 4; margin: 0; } html .dx-pdf img { position: absolute; inset: 0; } html .dx-pdf b { padding-top: 12px; font-size: 18px; } html .dx-pdf small { font-size: 14px; } html .dx-pdf em { margin: 8px 0 12px; padding: 7px; text-align: center; font-size: 16px; } }
 html .dn-p { max-width: none; }
+/* スクロールで出る動き: 小さく・短く(12/29) */
+@media (prefers-reduced-motion: no-preference) {
+  html .fade-up:not(.hero-content):not(.team) { transition: opacity .45s ease-out, transform .55s cubic-bezier(.22, .7, .3, 1) !important; transition-delay: 0s !important; }
+  html .fade-up:not(.hero-content):not(.team):not(.visible) { transform: translate3d(0, 14px, 0) !important; }
+  html .sv-list .sv .sv-img.fade-up:not(.visible) { transform: translate3d(-28px, 0, 0) !important; }
+  html .sv-list .sv:nth-child(even) .sv-img.fade-up:not(.visible) { transform: translate3d(28px, 0, 0) !important; }
+}

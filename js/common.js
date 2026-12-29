@@ -382,12 +382,12 @@ document.addEventListener("DOMContentLoaded", function() {
       if (entry.isIntersecting) {
         const el = entry.target;
         observer.unobserve(el);
-        // 写真の準備を待ってから動かす。通信が遅い時は0.7秒で待つのをやめる
-        Promise.race([prepare(el), new Promise(r => setTimeout(r, 700))])
+        // 写真の準備を待ってから動かす。0.15秒で待つのをやめる
+        Promise.race([prepare(el), new Promise(r => setTimeout(r, 150))])
           .then(() => requestAnimationFrame(() => el.classList.add('visible')));
       }
     });
-  }, { root: null, rootMargin: '0px', threshold: 0.1 });
+  }, { root: null, rootMargin: '0px 0px 140px 0px', threshold: 0 });
   
   setTimeout(() => {
     document.querySelectorAll('.fade-up').forEach(el => { nearObserver.observe(el); observer.observe(el); });
